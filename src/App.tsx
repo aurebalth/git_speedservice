@@ -8,6 +8,7 @@ import { CategoryPage } from './pages/product/CategoryPage';
 import { ProductDetailPage } from './pages/product/ProductDetailPage';
 import { LegalPage } from './pages/legal/LegalPage';
 import { ReturnRequestPage } from './pages/returns/ReturnRequestPage';
+import { ReturnPolicyPage } from './pages/returns/ReturnPolicyPage';
 
 // Context Panier & Vues E-Commerce
 import { CartProvider } from './context/CartContext';
@@ -43,7 +44,8 @@ function App() {
               <Route path="/mentions-legales" element={<LegalPage activeTab="mentions" />} />
               <Route path="/politique-de-confidentialite" element={<LegalPage activeTab="confidentialite" />} />
               <Route path="/conditions-generales-de-vente" element={<LegalPage activeTab="cgv" />} />
-              <Route path="/politique-de-remboursement" element={<LegalPage activeTab="remboursement" />} />
+              <Route path="/politique-de-remboursement" element={<ReturnPolicyPage />} />
+              <Route path="/conditions-de-retour" element={<ReturnPolicyPage />} />
               <Route path="/retractation" element={<ReturnRequestPage />} />
 
               {/* Tunnel de Commande E-Commerce */}

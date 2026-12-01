@@ -44,7 +44,7 @@ export const Footer: React.FC = () => {
           <Link to="/mentions-legales" className="hover:text-white transition-colors">Mentions légales</Link>
           <Link to="/politique-de-confidentialite" className="hover:text-white transition-colors">Confidentialité</Link>
           <Link to="/conditions-generales-de-vente" className="hover:text-white transition-colors">CGV</Link>
-          <Link to="/politique-de-remboursement" className="hover:text-white transition-colors">Retours & remboursements</Link>
+          <Link to="/conditions-de-retour" className="hover:text-white transition-colors">Retours & remboursements</Link>
           <Link to="/retractation" className="hover:text-white transition-colors">Annuler un achat / Rétractation</Link>
         </div>
       </div>

@@ -158,14 +158,16 @@ try {
       heading: 'Conditions générales de vente',
     },
     {
-      route: '/politique-de-remboursement',
-      title: 'Retours et remboursements | Speed Services',
-      description: 'Consultez la politique de retours, de réclamations, de remboursements et d’avoirs de Speed Services.',
-      heading: 'Politique de retours et remboursements',
+      route: '/conditions-de-retour',
+      title: 'Politique de retour et de remboursement | Speed Services',
+      description: 'Consultez les conditions de rétractation, de retour, d’échange et de remboursement de Speed Services : délais, frais, produits d’hygiène et adresse de retour.',
+      heading: 'Politique de retour et de remboursement',
     },
   ];
   for (const page of legalPages) {
-    const body = `<main><nav aria-label="Fil d’Ariane"><a href="/">Accueil</a></nav><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p><p>Consultez les informations détaillées dans cette rubrique ou contactez Speed Services pour toute question relative au site et à ses services.</p></main>`;
+    const body = page.route === '/conditions-de-retour'
+      ? `<main><nav aria-label="Fil d’Ariane"><a href="/">Accueil</a></nav><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p><h2>Droit de rétractation</h2><p>Pour les achats à distance réalisés par un consommateur dans l’Union européenne, le délai légal de rétractation est en principe de 14 jours calendaires à compter de la réception du bien. Après notification de la rétractation, les biens doivent être renvoyés dans les 14 jours.</p><h2>Frais de retour</h2><p>En cas de simple changement d’avis, les frais directs de retour sont à la charge du client. En cas de produit défectueux, endommagé ou incorrect, Speed Services prend en charge les frais de retour.</p><h2>Produits d’hygiène</h2><p>L’exception relative aux produits scellés pour des raisons de santé ou d’hygiène ne s’applique que lorsque le produit lui-même est muni d’un scellé adapté et qu’après ouverture il ne peut objectivement plus être remis en vente pour ces raisons. L’ouverture du seul carton de transport ne suffit pas.</p><h2>Remboursements</h2><p>Les remboursements sont effectués selon les délais et modalités légales, en principe avec le même moyen de paiement. Dans les cas prévus par la loi, le remboursement peut être différé jusqu’à la récupération des biens ou la réception d’une preuve d’expédition.</p><h2>Adresse de retour</h2><p>34, Avenue de Wagram, 75008 Paris, France. Transmettez votre demande via le <a href="/retractation">formulaire de rétractation et de retour</a> avant l’expédition afin de recevoir les consignes adaptées.</p><p>Contact : <a href="mailto:contact@brandscollectionsbv.com">contact@brandscollectionsbv.com</a> · 07 73 59 46 30.</p></main>`
+      : `<main><nav aria-label="Fil d’Ariane"><a href="/">Accueil</a></nav><h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)}</p><p>Consultez les informations détaillées dans cette rubrique ou contactez Speed Services pour toute question relative au site et à ses services.</p></main>`;
     await writeRoute(page.route, prepareHtml({ title: page.title, description: page.description, canonical: `${site}${page.route}`, body }));
     pageCount += 1;
     addSitemapEntry(page.route);
