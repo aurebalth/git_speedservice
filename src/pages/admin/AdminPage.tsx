@@ -11,17 +11,18 @@ type OrderStatus = 'PENDING' | 'PAID' | 'FAILED' | 'EXPIRED' | 'REFUNDED' | 'CAN
 type OrderItem = { sku: string; productName?: string; label: string; variantLabel: string; variantSlug: string; quantity: number; unitPrice: number; lineTotal: number };
 type Order = {
   reference: string; createdAt: string; updatedAt: string; status: OrderStatus; currency: string;
-  customer: { fullName: string; email: string; phone: string; companyName?: string; siret?: string; address: string; city: string; postalCode: string; country: string; notes?: string };
+  customer: { customerType?: 'consumer' | 'professional'; fullName: string; email: string; phone: string; companyName?: string; siret?: string; address: string; city: string; postalCode: string; country: string; notes?: string };
   delivery: { label: string; method: string }; items: OrderItem[]; subtotal: number; shippingFee: number; total: number; itemCount: number;
   sumup: { checkoutId?: string | null; transactionId?: string | null; transactionCode?: string | null; paymentType?: string | null; refundedAmount?: number | null; refundAmountKnown?: boolean };
 };
 type Cart = { id: string; createdAt: string; updatedAt: string; status: string; items: Array<{ sku: string; label: string; quantity: number; price: number }>; itemCount: number; amount: number };
+type ReturnRequest = { id: string; orderReference: string; customerName: string; customerEmail: string; customerType: string; customerCountry: string; requestType: string; items: Array<{ sku: string; productName: string; variantLabel: string; quantity: number }>; itemsConcerned?: string; receivedDate?: string | null; details?: string; status: string; requiresConfirmation?: boolean; createdAt: string; updatedAt: string; confirmedAt?: string; returnDeadlineAt?: string; adminNote?: string; customerEmailStatus?: string; adminEmailStatus?: string; customerConfirmationEmailStatus?: string; adminConfirmationEmailStatus?: string };
 type Stats = {
   totalOrders: number; paid: number; pending: number; failed: number; expired: number; refunded: number; cancelled: number;
   revenue: number; customers: number; itemsSold: number; averageBasket: number; dailySales: number; weeklySales: number; monthlySales: number;
   cartsCreated: number; cartsValidated: number; cartsConverted: number; cartsAbandoned: number; cartsAverage: number; cartConversionRate: number;
 };
-type ApiResponse = { success?: boolean; authenticated?: boolean; orders?: Order[]; carts?: Cart[]; stats?: Stats; error?: string };
+type ApiResponse = { success?: boolean; authenticated?: boolean; orders?: Order[]; carts?: Cart[]; returnRequests?: ReturnRequest[]; stats?: Stats; error?: string; confirmationUrl?: string; email?: string; customerName?: string; requestId?: string };
 
 const API_URL = '/.netlify/functions/admin-checkout';
 const EMPTY_STATS: Stats = {
@@ -43,12 +44,18 @@ const statusPresentation = (status: string) => {
   }
 };
 const csvCell = (value: unknown) => `"${String(value ?? '').replace(/"/g, '""')}"`;
+const returnTypeLabel = (type: string) => ({ WITHDRAWAL: 'Rétractation / annulation', DEFECTIVE: 'Produit défectueux', DAMAGED: 'Produit ou colis endommagé', WRONG_ITEM: 'Produit incorrect', OTHER: 'Autre demande' }[type] || type);
+const returnStatusLabel = (status: string) => ({ NEW: 'Nouvelle demande', WITHDRAWAL_REQUESTED: 'Rétractation demandée', UNDER_REVIEW: 'En cours d’examen', AWAITING_CUSTOMER_CONFIRMATION: 'Confirmation client attendue', WITHDRAWAL_CONFIRMED: 'Rétractation confirmée', RETURN_INSTRUCTIONS_SENT: 'Instructions de retour envoyées', RETURN_RECEIVED: 'Retour reçu', REFUND_PROCESSING: 'Remboursement en cours', REFUNDED: 'Remboursement traité', CLOSED: 'Clôturée', REJECTED: 'Refusée' }[status] || status);
 
 export const AdminPage: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [orders, setOrders] = useState<Order[]>([]);
+  const [returnRequests, setReturnRequests] = useState<ReturnRequest[]>([]);
+  const [returnNoteDrafts, setReturnNoteDrafts] = useState<Record<string, string>>({});
+  const [confirmationEmails, setConfirmationEmails] = useState<Record<string, string>>({});
+  const [returnActionLoading, setReturnActionLoading] = useState<string | null>(null);
   const [stats, setStats] = useState<Stats>(EMPTY_STATS);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -99,6 +106,7 @@ export const AdminPage: React.FC = () => {
       }
 
       setOrders(data.orders);
+      setReturnRequests(Array.isArray(data.returnRequests) ? data.returnRequests : []);
       setStats(data.stats || EMPTY_STATS);
       setLastUpdated(new Date());
       if (!login) setNotice('Les commandes Speed Services ont été actualisées.');
@@ -114,10 +122,38 @@ export const AdminPage: React.FC = () => {
   const handleLogin = async (event: React.FormEvent<HTMLFormElement>) => { event.preventDefault(); await loadOrders(true); };
   const logout = async () => {
     try { await fetch(API_URL, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'logout' }) }); } catch { /* expiration côté serveur */ }
-    setIsAuthenticated(false); setUsername(''); setPassword(''); setOrders([]); setStats(EMPTY_STATS);
+    setIsAuthenticated(false); setUsername(''); setPassword(''); setOrders([]); setReturnRequests([]); setStats(EMPTY_STATS);
     setSelectedOrder(null); setSearchTerm(''); setStatusFilter('ALL'); setError(''); setNotice('');
   };
   useEffect(() => { if (isAuthenticated) { const id = window.setInterval(() => { void loadOrders(false); }, 60000); return () => window.clearInterval(id); } return undefined; }, [isAuthenticated, loadOrders]);
+
+  const updateReturnRequest = async (request: ReturnRequest, status: string, adminNote = returnNoteDrafts[request.id] ?? request.adminNote ?? '') => {
+    setReturnActionLoading(request.id); setError(''); setNotice('');
+    try {
+      const response = await fetch(API_URL, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ action: 'update-return', requestId: request.id, status, adminNote }) });
+      const data = await response.json().catch(() => ({})) as ApiResponse;
+      if (!response.ok) throw new Error(data.error || `Erreur (${response.status}).`);
+      await loadOrders(false);
+      setNotice(`Demande ${request.id} mise à jour.`);
+    } catch (err) { setError(err instanceof Error ? err.message : 'Mise à jour impossible.'); }
+    finally { setReturnActionLoading(null); }
+  };
+
+  const prepareWithdrawalEmail = async (request: ReturnRequest) => {
+    setReturnActionLoading(request.id); setError(''); setNotice('');
+    try {
+      const response = await fetch(API_URL, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ action: 'prepare-withdrawal-confirmation', requestId: request.id }) });
+      const data = await response.json().catch(() => ({})) as ApiResponse;
+      if (!response.ok || !data.confirmationUrl || !data.email) throw new Error(data.error || 'Impossible de préparer la confirmation.');
+      const subject = `Confirmation de votre demande de rétractation ${request.orderReference}`;
+      const mailBody = `Bonjour ${data.customerName || ''},\n\nNous avons bien reçu votre demande de rétractation concernant la commande ${request.orderReference}.\n\nPour confirmer votre demande, veuillez cliquer sur le lien sécurisé suivant :\n${data.confirmationUrl}\n\nAprès cette confirmation, nous vous communiquerons les instructions de retour.\n\nSpeed Services`;
+      const mailto = `mailto:${encodeURIComponent(data.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`;
+      setConfirmationEmails((previous) => ({ ...previous, [request.id]: mailto }));
+      await loadOrders(false);
+      setNotice(`Message de confirmation préparé pour ${data.email}. Cliquez sur « Ouvrir l’e-mail » puis envoyez-le depuis votre messagerie.`);
+    } catch (err) { setError(err instanceof Error ? err.message : 'Préparation de l’e-mail impossible.'); }
+    finally { setReturnActionLoading(null); }
+  };
 
   const filteredOrders = useMemo(() => {
     const term = searchTerm.trim().toLocaleLowerCase('fr');
@@ -194,6 +230,21 @@ export const AdminPage: React.FC = () => {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-sm font-black">Suivi des paniers</h2><p className="mt-1 text-[11px] text-slate-500">Paniers suivis par le site · abandons estimés après 24 h sans activité</p></div><div className="text-right"><p className="text-xl font-black text-cyan-300">{stats.cartConversionRate}%</p><p className="text-[10px] text-slate-500">Conversion</p></div></div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">{[['Paniers suivis', stats.cartsCreated], ['Checkouts validés', stats.cartsValidated], ['Commandes payées', stats.cartsConverted], ['Abandons estimés', stats.cartsAbandoned], ['Valeur moyenne panier', money(stats.cartsAverage)]].map(([label, value]) => <div key={label} className="rounded-xl bg-white/[0.03] p-3"><p className="text-lg font-black text-white">{value}</p><p className="mt-1 text-[10px] text-slate-500">{label}</p></div>)}</div>
       </section>
+      <section className="rounded-2xl border border-white/[0.07] bg-[#111a2b] p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-base font-black">Rétractations et demandes de retour</h2><p className="mt-1 text-[11px] text-slate-500">{returnRequests.length} demande(s) enregistrée(s) · actualisation automatique toutes les 60 secondes</p></div><span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1.5 text-[11px] font-bold text-cyan-200">{returnRequests.filter((item) => !['CLOSED', 'REJECTED', 'REFUNDED'].includes(item.status)).length} à traiter</span></div>
+        {returnRequests.length === 0 ? <div className="rounded-xl border border-dashed border-white/10 px-4 py-8 text-center text-xs text-slate-500">Aucune demande de retour pour le moment.</div> : <div className="space-y-3">{returnRequests.map((item) => <article key={item.id} className="rounded-2xl border border-white/[0.08] bg-[#0b1220] p-4 sm:p-5">
+          <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-mono text-xs font-bold text-cyan-300">{item.id}</p><h3 className="mt-1 text-sm font-bold text-white">{returnTypeLabel(item.requestType)}</h3><p className="mt-1 text-[11px] text-slate-500">Commande {item.orderReference} · {dateLabel(item.createdAt)}</p></div><span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[10px] font-bold text-slate-200">{returnStatusLabel(item.status)}</span></div>
+          <div className="mt-4 grid gap-3 text-xs sm:grid-cols-2"><div><p className="text-slate-500">Client</p><p className="mt-1 font-semibold text-slate-200">{item.customerName}</p><a className="mt-1 inline-block text-cyan-300 hover:underline" href={`mailto:${item.customerEmail}`}>{item.customerEmail}</a><p className="mt-1 text-slate-500">{item.customerCountry} · {item.customerType === 'professional' ? 'Professionnel' : 'Particulier'}</p><p className="mt-1 text-slate-500">E-mail client : {item.customerEmailStatus === 'SENT' ? 'envoyé' : item.customerEmailStatus || 'non configuré'} · notification admin : {item.adminEmailStatus === 'SENT' ? 'envoyée' : item.adminEmailStatus || 'non configurée'}</p></div><div><p className="text-slate-500">Réception déclarée</p><p className="mt-1 font-semibold text-slate-200">{item.receivedDate || 'Non renseignée'}</p><p className="mt-1 text-slate-500">Articles : {item.itemsConcerned || 'Voir le détail de la commande'}</p></div></div>
+          {item.items?.length > 0 && <div className="mt-3 rounded-xl border border-white/[0.06] p-3"><p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-500">Articles de la commande</p><div className="space-y-1">{item.items.map((product) => <p key={`${product.sku}-${product.variantLabel}`} className="text-xs text-slate-300">{product.productName} · {product.variantLabel} · Qté {product.quantity} · SKU {product.sku}</p>)}</div></div>}
+          {item.details && <p className="mt-3 rounded-xl bg-white/[0.035] p-3 text-xs leading-relaxed text-slate-300">{item.details}</p>}
+          <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_1.5fr_auto]">
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Statut<select value={item.status} onChange={(event) => void updateReturnRequest(item, event.target.value)} disabled={returnActionLoading === item.id} className="mt-1.5 w-full rounded-lg border border-white/10 bg-[#111a2b] px-3 py-2.5 text-xs text-white"><option value="NEW">Nouvelle demande</option><option value="WITHDRAWAL_REQUESTED">Rétractation demandée</option><option value="UNDER_REVIEW">En cours d’examen</option><option value="AWAITING_CUSTOMER_CONFIRMATION">Confirmation client attendue</option><option value="WITHDRAWAL_CONFIRMED">Rétractation confirmée</option><option value="RETURN_INSTRUCTIONS_SENT">Instructions de retour envoyées</option><option value="RETURN_RECEIVED">Retour reçu</option><option value="REFUND_PROCESSING">Remboursement en cours</option><option value="REFUNDED">Remboursement traité</option><option value="CLOSED">Clôturée</option><option value="REJECTED">Refusée</option></select></label>
+            <label className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Note interne<textarea rows={2} value={returnNoteDrafts[item.id] ?? item.adminNote ?? ''} onChange={(event) => setReturnNoteDrafts((previous) => ({ ...previous, [item.id]: event.target.value }))} placeholder="Note visible uniquement dans l’administration…" className="mt-1.5 w-full resize-y rounded-lg border border-white/10 bg-[#111a2b] px-3 py-2.5 text-xs text-white" /></label>
+            <div className="flex flex-col justify-end gap-2"><button type="button" disabled={returnActionLoading === item.id} onClick={() => void updateReturnRequest(item, item.status)} className="rounded-lg border border-white/10 px-3 py-2.5 text-xs font-bold text-slate-200 hover:bg-white/5 disabled:opacity-50">Enregistrer la note</button>{item.requestType === 'WITHDRAWAL' && item.requiresConfirmation && item.status !== 'WITHDRAWAL_CONFIRMED' && item.customerEmailStatus !== 'SENT' && <button type="button" disabled={returnActionLoading === item.id} onClick={() => void prepareWithdrawalEmail(item)} className="rounded-lg bg-cyan-400 px-3 py-2.5 text-xs font-bold text-[#08111f] hover:bg-cyan-300 disabled:opacity-50">Préparer la confirmation</button>}{confirmationEmails[item.id] && <a href={confirmationEmails[item.id]} className="rounded-lg border border-emerald-400/20 bg-emerald-400/10 px-3 py-2.5 text-center text-xs font-bold text-emerald-200 hover:bg-emerald-400/20">Ouvrir l’e-mail</a>}</div>
+          </div>
+          {item.returnDeadlineAt && <p className="mt-3 text-[11px] text-emerald-300">Date limite de retour enregistrée : {dateLabel(item.returnDeadlineAt)}</p>}
+        </article>)}</div>}
+      </section>
       <section className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#111a2b]">
         <div className="flex flex-col gap-4 border-b border-white/[0.07] p-5">
           <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-base font-black">Commandes Speed Services</h2><p className="mt-1 text-[11px] text-slate-500">{filteredOrders.length} résultat(s) sur {orders.length} commande(s)</p></div><button type="button" onClick={exportCsv} disabled={!filteredOrders.length} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:bg-white/10 disabled:opacity-40"><ArrowDownToLine size={14} /> Export CSV</button></div>
@@ -215,7 +266,7 @@ export const AdminPage: React.FC = () => {
       <section role="dialog" aria-modal="true" aria-labelledby="order-detail-title" className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-white/10 bg-[#111a2b] p-5 shadow-2xl sm:rounded-3xl sm:p-7">
         <div className="mb-6 flex items-start justify-between gap-4"><div><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-cyan-300">Détail de commande</p><h3 id="order-detail-title" className="mt-1 break-all text-xl font-black text-white">{selectedOrder.reference}</h3><p className="mt-1 text-xs text-slate-500">{dateLabel(selectedOrder.createdAt)}</p></div><button type="button" onClick={() => setSelectedOrder(null)} aria-label="Fermer" className="rounded-xl border border-white/10 p-2 text-slate-400 hover:text-white"><XCircle size={19} /></button></div>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-400/15 bg-cyan-400/[0.06] p-4"><div><p className="text-xs text-slate-400">Total de la commande</p><p className="mt-1 text-3xl font-black text-white">{money(selectedOrder.total)}</p></div>{(() => { const status = statusPresentation(selectedOrder.status); const Icon = status.Icon; return <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-bold ${status.className}`}><Icon size={13} />{status.label}</span>; })()}</div>
-        <div className="grid gap-5 sm:grid-cols-2"><div><h4 className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-cyan-300"><Users size={14} /> Client</h4><dl className="space-y-2 text-xs">{[['Nom', selectedOrder.customer.fullName], ['Entreprise', selectedOrder.customer.companyName || '—'], ['SIRET', selectedOrder.customer.siret || '—'], ['E-mail', selectedOrder.customer.email], ['Téléphone', selectedOrder.customer.phone]].map(([k, v]) => <div key={k}><dt className="text-slate-500">{k}</dt><dd className="break-words font-semibold text-slate-200">{v}</dd></div>)}</dl></div>
+        <div className="grid gap-5 sm:grid-cols-2"><div><h4 className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-cyan-300"><Users size={14} /> Client</h4><dl className="space-y-2 text-xs">{[['Nom', selectedOrder.customer.fullName], ['Type de client', selectedOrder.customer.customerType === 'professional' ? 'Professionnel' : 'Particulier'], ['Entreprise', selectedOrder.customer.companyName || '—'], ['N° entreprise / TVA', selectedOrder.customer.siret || '—'], ['E-mail', selectedOrder.customer.email], ['Téléphone', selectedOrder.customer.phone]].map(([k, v]) => <div key={k}><dt className="text-slate-500">{k}</dt><dd className="break-words font-semibold text-slate-200">{v}</dd></div>)}</dl></div>
           <div><h4 className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-cyan-300"><Truck size={14} /> Livraison</h4><dl className="space-y-2 text-xs">{[['Mode', selectedOrder.delivery?.label || 'À domicile'], ['Adresse', selectedOrder.customer.address], ['Code postal', selectedOrder.customer.postalCode], ['Ville', selectedOrder.customer.city], ['Pays', selectedOrder.customer.country], ['Instructions', selectedOrder.customer.notes || '—']].map(([k, v]) => <div key={k}><dt className="text-slate-500">{k}</dt><dd className="break-words font-semibold text-slate-200">{v}</dd></div>)}</dl></div></div>
         <div className="mt-6"><h4 className="mb-3 flex items-center gap-2 text-xs font-black uppercase tracking-wider text-cyan-300"><Package size={14} /> Articles commandés</h4><div className="overflow-hidden rounded-xl border border-white/[0.07]">{selectedOrder.items.map((item) => <div key={item.sku} className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] p-3 last:border-0"><div className="min-w-0"><p className="text-xs font-bold text-white">{item.productName || item.label}</p><p className="mt-1 text-[10px] text-slate-500">{item.variantLabel} · SKU {item.sku} · Qté {item.quantity}</p></div><p className="text-xs font-bold text-white">{money(item.lineTotal)}</p></div>)}</div></div>
         <dl className="mt-5 space-y-2 border-t border-white/[0.08] pt-4 text-xs"><div className="flex justify-between text-slate-400"><dt>Sous-total</dt><dd>{money(selectedOrder.subtotal)}</dd></div><div className="flex justify-between text-slate-400"><dt>Livraison</dt><dd>{selectedOrder.shippingFee === 0 ? 'Offerte' : money(selectedOrder.shippingFee)}</dd></div><div className="flex justify-between pt-2 text-sm font-black text-white"><dt>Total TTC</dt><dd>{money(selectedOrder.total)}</dd></div></dl>

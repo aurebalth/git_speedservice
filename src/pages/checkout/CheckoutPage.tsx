@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 
 interface CheckoutFormData {
+  customerType: 'consumer' | 'professional';
   companyName: string;
   siret: string;
   fullName: string;
@@ -39,6 +40,7 @@ export const CheckoutPage: React.FC = () => {
   } = useCart();
 
   const [formData, setFormData] = useState<CheckoutFormData>({
+    customerType: 'consumer',
     companyName: '',
     siret: '',
     fullName: '',
@@ -142,6 +144,7 @@ export const CheckoutPage: React.FC = () => {
 
             // Informations client
             customer: {
+              customerType: formData.customerType,
               companyName: formData.companyName.trim(),
               siret: formData.siret.trim(),
               fullName: formData.fullName.trim(),
@@ -273,7 +276,6 @@ export const CheckoutPage: React.FC = () => {
           name="description"
           content="Finalisez votre commande Speed Services et procédez à votre paiement sécurisé."
         />
-        <meta name="robots" content="noindex,nofollow" />
       </Helmet>
 
       <section className="py-12 bg-slate-50 min-h-screen">
@@ -324,6 +326,27 @@ export const CheckoutPage: React.FC = () => {
                   Informations Personnelles
                 </h2>
 
+                <div className="mb-4">
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Type de client *</label>
+                  <select name="customerType" required value={formData.customerType} onChange={handleChange} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-sky-500">
+                    <option value="consumer">Particulier</option>
+                    <option value="professional">Professionnel / Entreprise</option>
+                  </select>
+                </div>
+
+                {formData.customerType === 'professional' && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">Entreprise (facultatif)</label>
+                      <input type="text" name="companyName" maxLength={150} value={formData.companyName} onChange={handleChange} placeholder="Nom de l'entreprise" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-sky-500" />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">N° d'entreprise / TVA (facultatif)</label>
+                      <input type="text" name="siret" maxLength={30} value={formData.siret} onChange={handleChange} placeholder="Identifiant professionnel" className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-sky-500" />
+                    </div>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
                   <div>
@@ -346,7 +369,7 @@ export const CheckoutPage: React.FC = () => {
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                      E-mail Professionnel *
+                      Adresse e-mail *
                     </label>
 
                     <input
@@ -357,7 +380,7 @@ export const CheckoutPage: React.FC = () => {
                       maxLength={150}
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="contact@entreprise.fr"
+                      placeholder="vous@exemple.fr"
                       className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none focus:border-sky-500"
                     />
                   </div>
@@ -474,7 +497,8 @@ export const CheckoutPage: React.FC = () => {
                       <option value="France">France</option>
                       <option value="Belgique">Belgique</option>
                       <option value="Suisse">Suisse</option>
-                      <option value="Luxembourg">Luxembourg</option>
+                      <option value="Espagne">Espagne</option>
+                      <option value="Italie">Italie</option>
                       <option value="Pays-Bas">Pays-Bas</option>
                     </select>
 
@@ -518,9 +542,7 @@ export const CheckoutPage: React.FC = () => {
                   </p>
 
                   <p className="text-xs text-sky-800 mt-1">
-                    Les frais de livraison sont calculés
-                    automatiquement selon le montant et le
-                    nombre d'articles de votre commande.
+                    Livraison annoncée sous 5 à 7 jours maximum selon la destination. Les colis peuvent être expédiés directement par nos partenaires. Les frais sont calculés selon le nombre d’articles : 1 à 2 (1,90 €), 3 à 5 (3,90 €), 6 à 7 (5,90 €), 8 et plus (7,90 €). Livraison offerte dès 50 € d’articles.
                   </p>
 
                 </div>
@@ -685,6 +707,27 @@ export const CheckoutPage: React.FC = () => {
 
                 )}
 
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700 space-y-2">
+                  <p className="font-bold text-slate-900">Informations importantes avant commande</p>
+                  {formData.customerType === 'consumer' && (formData.country === 'Suisse' ? (
+                    <p>Pour une livraison en Suisse, il n’existe pas de droit légal général de rétractation pour un simple changement d’avis. Vos droits en cas de produit non conforme ou défectueux restent applicables.</p>
+                  ) : (
+                    <p>Pour les commandes des consommateurs livrées dans l’Union européenne, le droit de rétractation légal de 14 jours s’applique en principe, sous réserve des exceptions prévues par la loi.</p>
+                  ))}
+                  <p>En cas de changement d’avis, les frais directs de retour sont à la charge du client. En cas de produit défectueux, endommagé ou incorrect, Speed Services prend en charge le retour.</p>
+                  <div className="flex flex-wrap gap-x-4 gap-y-2 font-bold text-sky-800">
+                    <a href="/conditions-generales-de-vente" className="underline">Conditions générales de vente</a>
+                    <a href="/retractation" className="underline">Annuler un achat / exercer une rétractation</a>
+                    <a href="/formulaire-type-retractation.txt" download className="underline">Formulaire type de rétractation</a>
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-sky-100 bg-sky-50 p-3 text-xs leading-relaxed text-sky-950">
+                  <p className="font-bold text-slate-900">Garantie légale de conformité</p>
+                  <p className="mt-1">Pour les achats consommateurs dans l’Union européenne, les biens bénéficient d’une garantie légale d’au moins deux ans, sous réserve des règles nationales plus favorables.</p>
+                  <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/PDF/?uri=OJ%3AL_202501960" target="_blank" rel="noreferrer" className="mt-1 inline-flex font-bold text-sky-800 underline">Consulter la notice européenne harmonisée (PDF officiel)</a>
+                </div>
+
                 {/* BOUTON */}
 
                 <button
@@ -719,9 +762,8 @@ export const CheckoutPage: React.FC = () => {
                 </button>
 
                 <p className="text-center text-[11px] text-slate-400 leading-relaxed">
-                  En validant votre commande, vous acceptez
-                  les conditions générales de vente de
-                  Speed Services.
+                  En validant votre commande, vous confirmez avoir pu consulter les
+                  <a href="/conditions-generales-de-vente" className="font-semibold underline"> conditions générales de vente</a> de Speed Services.
                 </p>
 
               </div>

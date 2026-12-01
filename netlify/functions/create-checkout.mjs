@@ -20,6 +20,7 @@ async function legacyHandler(event) {
     if (!/^[a-z0-9-]{20,80}$/i.test(requestId)) return json(400, { error: 'Identifiant de tentative invalide.' });
 
     const customer = {
+      customerType: body.customer?.customerType === 'professional' ? 'professional' : 'consumer',
       companyName: clean(body.customer?.companyName, 150),
       siret: clean(body.customer?.siret, 20),
       fullName: clean(body.customer?.fullName, 150),
@@ -34,10 +35,12 @@ async function legacyHandler(event) {
     if (!customer.fullName || !validEmail(customer.email) || !customer.phone || !customer.address || !customer.city || !customer.postalCode) {
       return json(400, { error: 'Les informations client ou de livraison sont incomplètes.' });
     }
+    const supportedCountries = new Set(['France', 'Suisse', 'Espagne', 'Italie', 'Pays-Bas', 'Belgique']);
+    if (!supportedCountries.has(customer.country)) return json(400, { error: 'Ce pays de livraison n’est pas encore desservi.' });
     if (body.currency && body.currency !== 'EUR') return json(400, { error: 'Seul le paiement en EUR est accepté.' });
 
     const priced = priceOrderItems(body.items);
-    const siteUrl = (process.env.URL || process.env.DEPLOY_PRIME_URL || process.env.SITE_URL || '').replace(/\/$/, '');
+    const siteUrl = (process.env.SITE_URL || process.env.URL || process.env.DEPLOY_PRIME_URL || '').replace(/\/$/, '');
     if (!siteUrl) return json(503, { error: 'URL publique du site non configurée dans Netlify.' });
     const parsedSiteUrl = new URL(siteUrl);
     if (parsedSiteUrl.protocol !== 'https:' || !parsedSiteUrl.hostname || ['localhost', '127.0.0.1'].includes(parsedSiteUrl.hostname)) {

@@ -115,8 +115,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // >= 50€ : Offert
   // 1-2 articles : 1.90€
   // 3-5 articles : 3.90€
-  // 6-8 articles : 5.90€
-  // > 8 articles : 7.90€
+  // 6-7 articles : 5.90€
+  // 8 articles et plus : 7.90€
   let shippingFee = 0;
   if (totalItems > 0) {
     if (totalPriceTTC >= FREE_SHIPPING_THRESHOLD) {
@@ -125,7 +125,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       shippingFee = 1.90;
     } else if (totalItems >= 3 && totalItems <= 5) {
       shippingFee = 3.90;
-    } else if (totalItems >= 6 && totalItems <= 8) {
+    } else if (totalItems >= 6 && totalItems <= 7) {
       shippingFee = 5.90;
     } else {
       shippingFee = 7.90;

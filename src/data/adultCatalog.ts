@@ -22,10 +22,9 @@ export interface AdultProduct {
   variants: ProductVariant[];
 }
 
-const BASE_ADULT_CATALOG: AdultProduct[] = [
+export const ADULT_CATALOG: AdultProduct[] = [
   {
     id: "iasi-donna-assorbenti",
-    brand: "IASI",
     name: "Protections Anatomiques Femme IASI Discreet LADY",
     category: "adulte",
     subCategory: "Protections Incontinence Femme",
@@ -34,7 +33,7 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
     features: [
       "Système de neutralisation des odeurs",
       "Forme anatomique discrète et confortable",
-      "Voile hypoallergénique testé dermatologiquement"
+      "Voile hypoallergénique testé dermatologiquement",
     ],
     variants: [
       {
@@ -44,7 +43,8 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 3.96,
         inStock: true,
         image: "/image/86522.png",
-        detailedDescription: "Protections anatomiques IASI Discreet LADY Extra conçues pour offrir une sécurité renforcée contre les fuites légères à modérées. Leur cœur absorbant capture immédiatement le liquide tout en neutralisant les odeurs jusqu'à 8 heures."
+        detailedDescription: "Protections anatomiques IASI Discreet LADY Extra conçues pour offrir une sécurité renforcée contre les fuites légères à modérées. Leur cœur absorbant capture immédiatement le liquide tout en neutralisant les odeurs jusqu'à 8 heures.",
+        brand: "IASI",
       },
       {
         sku: "86523",
@@ -53,7 +53,8 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 3.48,
         inStock: true,
         image: "/image/86523.png",
-        detailedDescription: "Les protections IASI Discreet LADY Super offrent une excellente capacité d'absorption pour les fuites plus prononcées. Leur forme anatomique s'adapte parfaitement aux sous-vêtements pour une discrétion totale sous les vêtements."
+        detailedDescription: "Les protections IASI Discreet LADY Super offrent une excellente capacité d'absorption pour les fuites plus prononcées. Leur forme anatomique s'adapte parfaitement aux sous-vêtements pour une discrétion totale sous les vêtements.",
+        brand: "IASI",
       },
       {
         sku: "86524",
@@ -62,13 +63,13 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 3.96,
         inStock: true,
         image: "/image/86524.png",
-        detailedDescription: "Protection maximale IASI Discreet LADY XL avec une surface couvrante élargie. Idéale pour les besoins d'absorption élevée pendant la journée ou la nuit, sans faire de compromis sur le confort."
-      }
-    ]
+        detailedDescription: "Protection maximale IASI Discreet LADY XL avec une surface couvrante élargie. Idéale pour les besoins d'absorption élevée pendant la journée ou la nuit, sans faire de compromis sur le confort.",
+        brand: "IASI",
+      },
+    ],
   },
   {
     id: "iasi-pants-lady",
-    brand: "IASI",
     name: "Culottes Absorbantes Femme IASI Pants LADY",
     category: "adulte",
     subCategory: "Culottes Absorbantes Femme (Pants)",
@@ -77,7 +78,7 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
     features: [
       "Élasticité et maintien spécial morphologie féminine",
       "Protection contre les fuites jour et nuit",
-      "Discrétion et toucher coton"
+      "Discrétion et toucher coton",
     ],
     variants: [
       {
@@ -87,7 +88,8 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 6.99,
         inStock: true,
         image: "/image/86894.png",
-        detailedDescription: "Culottes absorbantes IASI Pants LADY Taille S ajustées à la morphologie féminine. Conçues avec un voile toucher coton ultra-doux et la technologie Comfi-Fit pour un confort invisible tout au long de la journée."
+        detailedDescription: "Culottes absorbantes IASI Pants LADY Taille S ajustées à la morphologie féminine. Conçues avec un voile toucher coton ultra-doux et la technologie Comfi-Fit pour un confort invisible tout au long de la journée.",
+        brand: "IASI",
       },
       {
         sku: "86895",
@@ -96,7 +98,8 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 8.09,
         inStock: true,
         image: "/image/86895.png",
-        detailedDescription: "Les culottes absorbantes IASI Pants LADY Taille M s'enfilent facilement comme un sous-vêtement ordinaire. Leur barrière anti-fuites et leur contrôle actif des odeurs garantissent une liberté de mouvement et une sérénité quotidiennes."
+        detailedDescription: "Les culottes absorbantes IASI Pants LADY Taille M s'enfilent facilement comme un sous-vêtement ordinaire. Leur barrière anti-fuites et leur contrôle actif des odeurs garantissent une liberté de mouvement et une sérénité quotidiennes.",
+        brand: "IASI",
       },
       {
         sku: "86896",
@@ -105,13 +108,13 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 8.89,
         inStock: true,
         image: "/image/86896.png",
-        detailedDescription: "IASI Pants LADY Taille L offre une protection intégrale et hautement absorbante pour les femmes ayant des fuites urinaires modérées à fortes. Élastiques souples et maintien parfait sans compression."
-      }
-    ]
+        detailedDescription: "IASI Pants LADY Taille L offre une protection intégrale et hautement absorbante pour les femmes ayant des fuites urinaires modérées à fortes. Élastiques souples et maintien parfait sans compression.",
+        brand: "IASI",
+      },
+    ],
   },
   {
     id: "iasi-pants-men",
-    brand: "IASI",
     name: "Culottes Absorbantes Homme IASI Pants MEN",
     category: "adulte",
     subCategory: "Culottes Absorbantes Homme (Pants)",
@@ -120,7 +123,7 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
     features: [
       "Design masculin et discret",
       "Zone d'absorption ciblée sur l'avant",
-      "Barrières anti-fuites souples"
+      "Barrières anti-fuites souples",
     ],
     variants: [
       {
@@ -130,7 +133,8 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 8.09,
         inStock: true,
         image: "/image/86897.png",
-        detailedDescription: "Conçues spécifiquement pour l'anatomie masculine, les culottes absorbantes Iasi Pants Men Taille M offrent une discrétion absolue avec leur teinte masculine et leur coussin d'absorption frontal ciblé."
+        detailedDescription: "Conçues spécifiquement pour l'anatomie masculine, les culottes absorbantes Iasi Pants Men Taille M offrent une discrétion absolue avec leur teinte masculine et leur coussin d'absorption frontal ciblé.",
+        brand: "IASI",
       },
       {
         sku: "86898",
@@ -139,13 +143,13 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 8.89,
         inStock: true,
         image: "/image/86898.png",
-        detailedDescription: "Culottes absorbantes Iasi Pants Men Taille L offrant un maintien ergonomique et une protection optimale contre les fuites modérées à sévères. Équipées de la technologie Odour Control pour une fraîcheur 8h."
-      }
-    ]
+        detailedDescription: "Culottes absorbantes Iasi Pants Men Taille L offrant un maintien ergonomique et une protection optimale contre les fuites modérées à sévères. Équipées de la technologie Odour Control pour une fraîcheur 8h.",
+        brand: "IASI",
+      },
+    ],
   },
   {
     id: "iasi-men-conchiglie",
-    brand: "IASI",
     name: "Coquilles Absorbantes Homme IASI MEN",
     category: "adulte",
     subCategory: "Protections Anatomiques Homme",
@@ -154,7 +158,7 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
     features: [
       "Bande adhésive de maintien sûre",
       "Forme coquille ergonomique adaptée à l'homme",
-      "Neutralisation rapide des odeurs"
+      "Neutralisation rapide des odeurs",
     ],
     variants: [
       {
@@ -164,16 +168,18 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 1.92,
         inStock: true,
         image: "/image/86497.png",
-        detailedDescription: "Protections coquilles IASI MEN Niveau 1 ultralégères pour les fuites urinaires très légères et les gouttes. Se fixent fermement dans le sous-vêtement grâce à une large bande adhésive."
+        detailedDescription: "Protections coquilles IASI MEN Niveau 1 ultralégères pour les fuites urinaires très légères et les gouttes. Se fixent fermement dans le sous-vêtement grâce à une large bande adhésive.",
+        brand: "IASI",
       },
       {
         sku: "86498",
         slug: "iasi-men-conchiglie-level-2-medium",
         label: "Niveau 2 (Medium) - 10 unités",
-        price: 2.20,
+        price: 2.2,
         inStock: true,
         image: "/image/86498.png",
-        detailedDescription: "IASI MEN Coquilles Niveau 2 assurant une sécurité supérieure tout en restant complètement invisibles sous les vêtements. Absorption ciblée sur l'avant et barrières latérales anti-fuites."
+        detailedDescription: "IASI MEN Coquilles Niveau 2 assurant une sécurité supérieure tout en restant complètement invisibles sous les vêtements. Absorption ciblée sur l'avant et barrières latérales anti-fuites.",
+        brand: "IASI",
       },
       {
         sku: "86499",
@@ -182,13 +188,13 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 2.65,
         inStock: true,
         image: "/image/86499.png",
-        detailedDescription: "Protections coquilles IASI MEN Niveau 3 offrant le niveau d'absorption le plus élevé de la gamme homme. Idéales pour une protection active prolongée."
-      }
-    ]
+        detailedDescription: "Protections coquilles IASI MEN Niveau 3 offrant le niveau d'absorption le plus élevé de la gamme homme. Idéales pour une protection active prolongée.",
+        brand: "IASI",
+      },
+    ],
   },
   {
     id: "iasi-pants-unisex",
-    brand: "IASI",
     name: "Culottes Absorbantes Unisex IASI Alta Protezione",
     category: "adulte",
     subCategory: "Culottes Absorbantes Mixte (Pants)",
@@ -197,7 +203,7 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
     features: [
       "Absorption EXTRA ultra-rapide",
       "Ceinture élastique 360° ultra-douce",
-      "Témoin d'humidité et barrières latérales"
+      "Témoin d'humidité et barrières latérales",
     ],
     variants: [
       {
@@ -207,7 +213,8 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 8.59,
         inStock: true,
         image: "/image/86892.png",
-        detailedDescription: "Culottes d'incontinence mixtes IASI Alta Protezione Taille S. Leur technologie de coussin absorbant multicouche convient aussi bien aux hommes qu'aux femmes souffrant d'incontinence forte."
+        detailedDescription: "Culottes d'incontinence mixtes IASI Alta Protezione Taille S. Leur technologie de coussin absorbant multicouche convient aussi bien aux hommes qu'aux femmes souffrant d'incontinence forte.",
+        brand: "IASI",
       },
       {
         sku: "8718",
@@ -216,7 +223,8 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 10.39,
         inStock: true,
         image: "/image/8718.png",
-        detailedDescription: "Culottes absorbantes mixtes IASI Alta Protezione Taille M avec ceinture élastique 360°. Elles offrent une sécurité optimale de jour comme de nuit grâce à des barrières anti-fuites surélevées."
+        detailedDescription: "Culottes absorbantes mixtes IASI Alta Protezione Taille M avec ceinture élastique 360°. Elles offrent une sécurité optimale de jour comme de nuit grâce à des barrières anti-fuites surélevées.",
+        brand: "IASI",
       },
       {
         sku: "8719",
@@ -225,7 +233,8 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 11.39,
         inStock: true,
         image: "/image/8719.png",
-        detailedDescription: "IASI Pants Unisex Taille L combine un pouvoir d'absorption très élevé avec des composants testés dermatologiquement. Témoin d'humidité pratique pour planifier le change."
+        detailedDescription: "IASI Pants Unisex Taille L combine un pouvoir d'absorption très élevé avec des composants testés dermatologiquement. Témoin d'humidité pratique pour planifier le change.",
+        brand: "IASI",
       },
       {
         sku: "86893",
@@ -234,7 +243,8 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 8.99,
         inStock: true,
         image: "/image/86893.png",
-        detailedDescription: "Format XL pour les culottes d'incontinence mixtes IASI Alta Protezione. Conçues pour s'ajuster confortablement aux tours de taille importants sans marquer la peau."
+        detailedDescription: "Format XL pour les culottes d'incontinence mixtes IASI Alta Protezione. Conçues pour s'ajuster confortablement aux tours de taille importants sans marquer la peau.",
+        brand: "IASI",
       },
       {
         sku: "86902",
@@ -243,13 +253,13 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 10.39,
         inStock: true,
         image: "/image/86902.png",
-        detailedDescription: "Culottes absorbantes IASI Pants Unisex XXL conçues pour les fortes corpulences. Offrent une capacité d'absorption maximale et une ceinture ultra-extensible."
-      }
-    ]
+        detailedDescription: "Culottes absorbantes IASI Pants Unisex XXL conçues pour les fortes corpulences. Offrent une capacité d'absorption maximale et une ceinture ultra-extensible.",
+        brand: "IASI",
+      },
+    ],
   },
   {
     id: "iasi-pannoloni-mutandina-maxi",
-    brand: "IASI",
     name: "Changes Complets IASI Assorbenza MAXI",
     category: "adulte",
     subCategory: "Changes Complets avec Attaches",
@@ -258,7 +268,7 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
     features: [
       "Capacité d'absorption maximale (MAXI)",
       "Adhésifs d'attache réajustables à volonté",
-      "Voile extérieur respirant et doux"
+      "Voile extérieur respirant et doux",
     ],
     variants: [
       {
@@ -268,7 +278,8 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 9.49,
         inStock: true,
         image: "/image/28789.png",
-        detailedDescription: "Changes complets avec attaches IASI Assorbenza MAXI Taille M. Spécialement conçus pour l'incontinence sévère et les personnes dépendantes ou alitées."
+        detailedDescription: "Changes complets avec attaches IASI Assorbenza MAXI Taille M. Spécialement conçus pour l'incontinence sévère et les personnes dépendantes ou alitées.",
+        brand: "IASI",
       },
       {
         sku: "28790",
@@ -277,7 +288,8 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 8.99,
         inStock: true,
         image: "/image/28790.png",
-        detailedDescription: "IASI Assorbenza MAXI Taille L dispose de 4 bandes adhésives repositionnables et d'un double voile absorbant avec barrières anti-fuites étanches."
+        detailedDescription: "IASI Assorbenza MAXI Taille L dispose de 4 bandes adhésives repositionnables et d'un double voile absorbant avec barrières anti-fuites étanches.",
+        brand: "IASI",
       },
       {
         sku: "28791",
@@ -286,13 +298,13 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 8.99,
         inStock: true,
         image: "/image/28791.png",
-        detailedDescription: "Changes complets IASI MAXI Taille XL. Ils intègrent un indicateur de saturation pour vous avertir exactement du moment où le change doit être effectué."
-      }
-    ]
+        detailedDescription: "Changes complets IASI MAXI Taille XL. Ils intègrent un indicateur de saturation pour vous avertir exactement du moment où le change doit être effectué.",
+        brand: "IASI",
+      },
+    ],
   },
   {
     id: "iasi-traverse-adulti",
-    brand: "IASI",
     name: "Alèses de Protection IASI Traverse",
     category: "adulte",
     subCategory: "Alèses de Protection Lit & Fauteuil",
@@ -301,26 +313,28 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
     features: [
       "Voile d'absorption gaufré anti-glisse",
       "Face extérieure imperméable",
-      "Disponible en grands formats (60x90 cm)"
+      "Disponible en grands formats (60x90 cm)",
     ],
     variants: [
       {
         sku: "83880",
         slug: "iasi-traverse-60x90",
         label: "Alèses 60x90 cm - 15 unités",
-        price: 5.60,
+        price: 5.6,
         inStock: true,
         image: "/image/83880.png",
-        detailedDescription: "Alèses de protection jetables IASI 60x90 cm dotées d'un matelas d'absorption en fluff de cellulose et d'un film inférieur polyéthylène complètement imperméable."
+        detailedDescription: "Alèses de protection jetables IASI 60x90 cm dotées d'un matelas d'absorption en fluff de cellulose et d'un film inférieur polyéthylène complètement imperméable.",
+        brand: "IASI",
       },
       {
         sku: "83881",
         slug: "iasi-traverse-60x90-parfum",
         label: "Alèses 60x90 cm (Confort Parfum) - 15 unités",
-        price: 5.60,
+        price: 5.6,
         inStock: true,
         image: "/image/83881.png",
-        detailedDescription: "Alèses IASI 60x90 cm version Confort Parfum avec une agréable senteur fraîche pour neutraliser les mauvaises odeurs dans la chambre ou le salon."
+        detailedDescription: "Alèses IASI 60x90 cm version Confort Parfum avec une agréable senteur fraîche pour neutraliser les mauvaises odeurs dans la chambre ou le salon.",
+        brand: "IASI",
       },
       {
         sku: "83887",
@@ -329,13 +343,13 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
         price: 7.99,
         inStock: true,
         image: "/image/83887.png",
-        detailedDescription: "Alèses IASI MAXI 60x90 cm renforcées avec des polymères SAP super-absorbants à haute densité pour absorber d'importants volumes de liquides."
-      }
-    ]
+        detailedDescription: "Alèses IASI MAXI 60x90 cm renforcées avec des polymères SAP super-absorbants à haute densité pour absorber d'importants volumes de liquides.",
+        brand: "IASI",
+      },
+    ],
   },
   {
     id: "iasi-wipes-adulti",
-    brand: "IASI",
     name: "Lingettes de Toilette Adulte IASI Extra Large",
     category: "adulte",
     subCategory: "Lingettes de Toilette Adulte",
@@ -344,97 +358,86 @@ const BASE_ADULT_CATALOG: AdultProduct[] = [
     features: [
       "Format Extra Large pratique",
       "Formule respectueuse du pH de la peau",
-      "Capot fraîcheur refermable"
+      "Capot fraîcheur refermable",
     ],
     variants: [
       {
-        sku: "0759",
+        sku: "759",
         slug: "iasi-wipes-extra-large-54",
         label: "Lingettes Extra Large - 54 unités",
         price: 2.09,
         inStock: true,
         image: "/image/0759.png",
-        detailedDescription: "Lingettes de toilette extra-larges IASI (20x22 cm) formulées à l'Aloe Vera et au Panthénol pour la toilette rapide sans eau des personnes à mobilité réduite."
-      }
-    ]
-  }
-
-];
-
-const ADDITIONAL_ADULT_CATALOG: AdultProduct[] = [
+        detailedDescription: "Lingettes de toilette extra-larges IASI (20x22 cm) formulées à l'Aloe Vera et au Panthénol pour la toilette rapide sans eau des personnes à mobilité réduite.",
+        brand: "IASI",
+      },
+    ],
+  },
   {
-    "id": "tena-proskin-pants-plus",
-    "name": "Slips Absorbants TENA ProSkin Pants Plus",
-    "brand": "TENA",
-    "category": "adulte",
-    "subCategory": "Slips Absorbants & Incontinence",
-    "seoUrl": "/produit/incontinence-adultes/tena-proskin-pants-plus",
-    "description": "Les slips absorbants TENA ProSkin Pants Plus sont des protections jetables douces et confortables qui s'enfilent comme un sous-vêtement classique pour gérer l'incontinence modérée à forte de jour comme de nuit. Dotés de la technologie FeelDry Advanced, de matières respirantes, de barrières anti-fuites intégrées et d'un neutraliseur d'odeurs, ils sont testés dermatologiquement et accrédités par la Skin Health Alliance.",
-    "features": [
+    id: "tena-proskin-pants-plus",
+    name: "Slips Absorbants TENA ProSkin Pants Plus",
+    category: "adulte",
+    subCategory: "Slips Absorbants & Incontinence",
+    seoUrl: "/produit/incontinence-adultes/tena-proskin-pants-plus",
+    description: "Les slips absorbants TENA ProSkin Pants Plus sont des protections jetables douces et confortables qui s'enfilent comme un sous-vêtement classique pour gérer l'incontinence modérée à forte de jour comme de nuit. Dotés de la technologie FeelDry Advanced, de matières respirantes, de barrières anti-fuites intégrées et d'un neutraliseur d'odeurs, ils sont testés dermatologiquement et accrédités par la Skin Health Alliance.",
+    features: [
       "Triple protection contre les fuites, les odeurs et l'humidité de jour comme de nuit",
       "Technologie FeelDry Advanced : capture rapide des liquides loin de la peau",
       "Matières douces et respirantes préservant la santé naturelle de l'épiderme",
       "Maintien ajusté comme un sous-vêtement avec coutures latérales déchirables",
-      "Testés dermatologiquement et accrédités par la Skin Health Alliance"
+      "Testés dermatologiquement et accrédités par la Skin Health Alliance",
     ],
-    "galleryImages": [
-      "/image/reviewproskin1.png",
-      "/image/reviewproskin2.png",
-      "/image/reviewproskin3.png",
-      "/image/reviewprokin4.png",
-      "/image/reviewprokin5.png"
+    variants: [
+      {
+        sku: "TEN-PSP-XS-14",
+        slug: "tena-proskin-pants-plus-xs-14",
+        label: "Taille XS (Extra Small) - 14 unités",
+        price: 6.89,
+        inStock: true,
+        image: "/image/proskinxs.png",
+        detailedDescription: "Slips absorbants TENA ProSkin Pants Plus Taille XS en paquet de 14 unités. Conçus pour l'incontinence modérée à forte, ils s'enfilent comme un sous-vêtement classique et offrent une triple protection contre les fuites, les odeurs et l'humidité de jour comme de nuit. Dotés de la technologie FeelDry Advanced qui éloigne rapidement les liquides de la peau, de matières douces respirantes et de coutures latérales déchirables pour un retrait facile. Testés dermatologiquement et accrédités par la Skin Health Alliance.",
+        brand: "TENA",
+      },
+      {
+        sku: "TEN-PSP-S-14",
+        slug: "tena-proskin-pants-plus-s-14",
+        label: "Taille S (Small) - 14 unités",
+        price: 6.89,
+        inStock: true,
+        image: "/image/proskins.png",
+        detailedDescription: "Slips absorbants TENA ProSkin Pants Plus Taille S en paquet de 14 unités. Offrent un maintien ajusté et discret grâce à leurs élastiques souples qui suivent les mouvements du corps au quotidien, de jour comme de nuit. Leur zone d'absorption haute performance verrouille instantanément l'humidité tout en neutralisant les odeurs, préservant ainsi la santé naturelle de la peau. Testés dermatologiquement et accrédités par la Skin Health Alliance.",
+        brand: "TENA",
+      },
+      {
+        sku: "TEN-PSP-M-14",
+        slug: "tena-proskin-pants-plus-m-14",
+        label: "Taille M (Medium) - 14 unités",
+        price: 6.89,
+        inStock: true,
+        image: "/image/proskinm.png",
+        detailedDescription: "Slips absorbants TENA ProSkin Pants Plus Taille M en paquet de 14 unités. Idéals pour les personnes actives recherchant une sécurité maximale contre les fuites urinaires modérées à fortes de jour comme de nuit. Équipés de barrières anti-fuites intégrées, d'un voile micro-aéré respirant et d'un système de neutralisation des odeurs pour une sensation de fraîcheur et de confort durable. Accrédités par la Skin Health Alliance.",
+        brand: "TENA",
+      },
+      {
+        sku: "TEN-PSP-L-14",
+        slug: "tena-proskin-pants-plus-l-14",
+        label: "Taille L (Large) - 14 unités",
+        price: 6.89,
+        inStock: true,
+        image: "/image/proskinl.png",
+        detailedDescription: "Slips absorbants TENA ProSkin Pants Plus Taille L en paquet de 14 unités. Combinent le confort d'un sous-vêtement extensible à une absorption renforcée (niveau Plus — 6 gouttes sur 8) de jour comme de nuit. La technologie FeelDry Advanced capture rapidement les liquides pour garder la peau sèche, tandis que les matériaux doux et respirants limitent les risques d'irritation. Testés dermatologiquement et accrédités Skin Health Alliance.",
+        brand: "TENA",
+      },
+      {
+        sku: "TEN-PSP-XL-12",
+        slug: "tena-proskin-pants-plus-xl-12",
+        label: "Taille XL (Extra Large) - 12 unités",
+        price: 6.89,
+        inStock: true,
+        image: "/image/proskinxl.png",
+        detailedDescription: "Slips absorbants TENA ProSkin Pants Plus Taille XL en paquet de 12 unités. Adaptés aux morphologies plus larges pour une protection sûre et confortable contre les fuites modérées à fortes de jour comme de nuit. Dotés d'une ceinture élastique souple, de doubles barrières anti-fuites, d'un neutraliseur d'odeurs et de coutures latérales faciles à déchirer. Testés dermatologiquement et accrédités par la Skin Health Alliance.",
+        brand: "TENA",
+      },
     ],
-    "variants": [
-      {
-        "sku": "TEN-PSP-XS-14",
-        "slug": "tena-proskin-pants-plus-xs-14",
-        "label": "Taille XS (Extra Small) - 14 unités",
-        "price": 6.89,
-        "inStock": true,
-        "image": "/image/proskinxs.png",
-        "detailedDescription": "Slips absorbants TENA ProSkin Pants Plus Taille XS en paquet de 14 unités. Conçus pour l'incontinence modérée à forte, ils s'enfilent comme un sous-vêtement classique et offrent une triple protection contre les fuites, les odeurs et l'humidité de jour comme de nuit. Dotés de la technologie FeelDry Advanced qui éloigne rapidement les liquides de la peau, de matières douces respirantes et de coutures latérales déchirables pour un retrait facile. Testés dermatologiquement et accrédités par la Skin Health Alliance."
-      },
-      {
-        "sku": "TEN-PSP-S-14",
-        "slug": "tena-proskin-pants-plus-s-14",
-        "label": "Taille S (Small) - 14 unités",
-        "price": 6.89,
-        "inStock": true,
-        "image": "/image/proskins.png",
-        "detailedDescription": "Slips absorbants TENA ProSkin Pants Plus Taille S en paquet de 14 unités. Offrent un maintien ajusté et discret grâce à leurs élastiques souples qui suivent les mouvements du corps au quotidien, de jour comme de nuit. Leur zone d'absorption haute performance verrouille instantanément l'humidité tout en neutralisant les odeurs, préservant ainsi la santé naturelle de la peau. Testés dermatologiquement et accrédités par la Skin Health Alliance."
-      },
-      {
-        "sku": "TEN-PSP-M-14",
-        "slug": "tena-proskin-pants-plus-m-14",
-        "label": "Taille M (Medium) - 14 unités",
-        "price": 6.89,
-        "inStock": true,
-        "image": "/image/proskinm.png",
-        "detailedDescription": "Slips absorbants TENA ProSkin Pants Plus Taille M en paquet de 14 unités. Idéals pour les personnes actives recherchant une sécurité maximale contre les fuites urinaires modérées à fortes de jour comme de nuit. Équipés de barrières anti-fuites intégrées, d'un voile micro-aéré respirant et d'un système de neutralisation des odeurs pour une sensation de fraîcheur et de confort durable. Accrédités par la Skin Health Alliance."
-      },
-      {
-        "sku": "TEN-PSP-L-14",
-        "slug": "tena-proskin-pants-plus-l-14",
-        "label": "Taille L (Large) - 14 unités",
-        "price": 6.89,
-        "inStock": true,
-        "image": "/image/proskinl.png",
-        "detailedDescription": "Slips absorbants TENA ProSkin Pants Plus Taille L en paquet de 14 unités. Combinent le confort d'un sous-vêtement extensible à une absorption renforcée (niveau Plus — 6 gouttes sur 8) de jour comme de nuit. La technologie FeelDry Advanced capture rapidement les liquides pour garder la peau sèche, tandis que les matériaux doux et respirants limitent les risques d'irritation. Testés dermatologiquement et accrédités Skin Health Alliance."
-      },
-      {
-        "sku": "TEN-PSP-XL-12",
-        "slug": "tena-proskin-pants-plus-xl-12",
-        "label": "Taille XL (Extra Large) - 12 unités",
-        "price": 6.89,
-        "inStock": true,
-        "image": "/image/proskinxl.png",
-        "detailedDescription": "Slips absorbants TENA ProSkin Pants Plus Taille XL en paquet de 12 unités. Adaptés aux morphologies plus larges pour une protection sûre et confortable contre les fuites modérées à fortes de jour comme de nuit. Dotés d'une ceinture élastique souple, de doubles barrières anti-fuites, d'un neutraliseur d'odeurs et de coutures latérales faciles à déchirer. Testés dermatologiquement et accrédités par la Skin Health Alliance."
-      }
-    ]
-  }
-];
-
-export const ADULT_CATALOG: AdultProduct[] = [
-  ...BASE_ADULT_CATALOG,
-  ...ADDITIONAL_ADULT_CATALOG,
+  },
 ];

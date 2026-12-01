@@ -1,6 +1,7 @@
-import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
+import { createHmac, createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import { listJson, readJson, saveJson } from '../lib/storage.mjs';
 import { sumupRequest, mapCheckoutStatus, checkoutPaymentDetails } from '../lib/sumup.mjs';
+import { sendPaidOrderConfirmation } from '../lib/email.mjs';
 
 const HEADERS = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Pragma': 'no-cache' };
 const reply = (statusCode, data, extra = {}) => ({ statusCode, headers: { ...HEADERS, ...extra }, body: JSON.stringify(data) });
@@ -49,6 +50,10 @@ async function refreshOrder(order) {
     order.updatedAt = new Date().toISOString();
     order.lastSyncedAt = order.updatedAt;
     await saveJson(`orders/${order.reference}`, order);
+    if (order.status === 'PAID' && !order.orderConfirmationEmailSentAt) {
+      const emailResult = await sendPaidOrderConfirmation(order);
+      if (emailResult.sent || emailResult.reason) await saveJson(`orders/${order.reference}`, order);
+    }
   } catch (error) {
     // Une indisponibilité SumUp ne doit pas empêcher l'accès aux commandes locales.
     console.warn('Synchronisation SumUp différée:', order.reference, error.message);
@@ -121,6 +126,38 @@ async function legacyHandler(event) {
   if (action === 'logout') return reply(200, { success: true }, { 'Set-Cookie': clearCookie });
   if (!validSession(event)) return reply(401, { error: 'Session administrateur expirée. Reconnectez-vous.' });
 
+  if (action === 'update-return') {
+    const id = typeof body.requestId === 'string' ? body.requestId.trim() : '';
+    const allowedStatuses = new Set(['NEW', 'WITHDRAWAL_REQUESTED', 'UNDER_REVIEW', 'AWAITING_CUSTOMER_CONFIRMATION', 'WITHDRAWAL_CONFIRMED', 'RETURN_INSTRUCTIONS_SENT', 'RETURN_RECEIVED', 'REFUND_PROCESSING', 'REFUNDED', 'CLOSED', 'REJECTED']);
+    const status = typeof body.status === 'string' ? body.status : '';
+    if (!/^SR-[0-9]{8}-[A-F0-9]{8}$/.test(id) || !allowedStatuses.has(status)) return reply(400, { error: 'Demande ou statut invalide.' });
+    const record = await readJson(`return-requests/${id}`).catch(() => null);
+    if (!record) return reply(404, { error: 'Demande de retour introuvable.' });
+    record.status = status;
+    record.adminNote = typeof body.adminNote === 'string' ? body.adminNote.trim().slice(0, 2000) : record.adminNote || '';
+    record.updatedAt = new Date().toISOString();
+    await saveJson(`return-requests/${id}`, record);
+    return reply(200, { success: true, returnRequest: record });
+  }
+
+  if (action === 'prepare-withdrawal-confirmation') {
+    const id = typeof body.requestId === 'string' ? body.requestId.trim() : '';
+    if (!/^SR-[0-9]{8}-[A-F0-9]{8}$/.test(id)) return reply(400, { error: 'Référence de demande invalide.' });
+    const record = await readJson(`return-requests/${id}`).catch(() => null);
+    if (!record || record.requestType !== 'WITHDRAWAL' || !record.requiresConfirmation || record.status === 'WITHDRAWAL_CONFIRMED') {
+      return reply(400, { error: 'Cette demande ne nécessite pas de confirmation de rétractation.' });
+    }
+    const token = randomBytes(32).toString('base64url');
+    record.confirmationTokenHash = createHash('sha256').update(token).digest('hex');
+    record.confirmationExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
+    record.status = 'AWAITING_CUSTOMER_CONFIRMATION';
+    record.updatedAt = new Date().toISOString();
+    await saveJson(`return-requests/${id}`, record);
+    const siteUrl = (process.env.SITE_URL || 'https://speedservices.store').replace(/\/$/, '');
+    if (!siteUrl.startsWith('https://')) return reply(503, { error: 'URL HTTPS du site non configurée.' });
+    return reply(200, { success: true, confirmationUrl: `${siteUrl}/retractation?confirmation=${encodeURIComponent(token)}`, email: record.customerEmail, customerName: record.customerName, requestId: id });
+  }
+
   try {
     const orders = await listJson('orders/');
     // Synchronisation légère des paiements en attente, limitée aux 30 plus récents.
@@ -133,7 +170,10 @@ async function legacyHandler(event) {
     const currentOrders = orders.map((o) => refreshedByRef.get(o.reference) || o)
       .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
     const carts = await listJson('carts/');
-    return reply(200, { success: true, orders: currentOrders, carts, stats: calculateStats(currentOrders, carts), count: currentOrders.length });
+    const returnRequests = (await listJson('return-requests/'))
+      .map(({ confirmationTokenHash, confirmationExpiresAt, ...record }) => record)
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+    return reply(200, { success: true, orders: currentOrders, carts, returnRequests, stats: calculateStats(currentOrders, carts), count: currentOrders.length });
   } catch (error) {
     console.error('Erreur admin-checkout:', error);
     return reply(500, { error: 'Impossible de charger les commandes locales.' });

@@ -285,6 +285,49 @@ try {
     }
   }
 
+
+  // Google Merchant Center product feed: one item per sellable variant.
+  // Prices come from the same catalog used by the storefront and are TTC.
+  const feedItems = [];
+  for (const definition of universeDefinitions) {
+    for (const product of catalogs[definition.key] || []) {
+      for (const variant of product.variants || []) {
+        const brand = getVariantBrand(product, variant);
+        const productName = String(product.name || '').toLocaleLowerCase('fr').includes(brand.toLocaleLowerCase('fr'))
+          ? product.name
+          : `${brand} ${product.name}`;
+        const title = `${productName} – ${variant.label}`.replace(/\s+/g, ' ').trim().slice(0, 150);
+        const description = String(variant.detailedDescription || product.description || '')
+          .replace(/\s+/g, ' ').trim().slice(0, 5000);
+        const image = absoluteImage(variant.image);
+        const link = `${site}/produit/detail/${variant.slug}`;
+        const availability = variant.inStock ? 'in_stock' : 'out_of_stock';
+        const price = `${Number(variant.price).toFixed(2)} EUR`;
+        const fields = [
+          ['g:id', variant.sku],
+          ['g:title', title],
+          ['g:description', description],
+          ['g:link', link],
+          ['g:image_link', image],
+          ['g:availability', availability],
+          ['g:price', price],
+          ['g:condition', 'new'],
+          ['g:brand', brand],
+          ['g:item_group_id', product.id],
+          ['g:product_type', `${definition.title} > ${product.subCategory || 'Autres produits'}`],
+        ];
+        const xmlFields = fields.map(([key, value]) => `    <${key}>${escapeXml(value)}</${key}>`).join('\n');
+        feedItems.push(`  <item>\n${xmlFields}\n  </item>`);
+      }
+    }
+  }
+  const feedXml = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n<channel>\n  <title>Speed Services</title>\n  <link>${site}/</link>\n  <description>Catalogue produits Speed Services – prix TTC</description>\n${feedItems.join('\n')}\n</channel>\n</rss>\n`;
+  const feedDirectory = path.join(root, 'public', 'feeds');
+  await mkdir(feedDirectory, { recursive: true });
+  await writeFile(path.join(feedDirectory, 'google-shopping.xml'), feedXml, 'utf8');
+  await mkdir(path.join(dist, 'feeds'), { recursive: true });
+  await writeFile(path.join(dist, 'feeds', 'google-shopping.xml'), feedXml, 'utf8');
+
   // The static legal URLs exist in the SPA. They remain present in the sitemap, but are
   // not generated as product pages because they do not belong to the shopping catalog.
   const sitemapUrlset = [...sitemapEntries.entries()].map(([url, images]) => {
@@ -296,6 +339,7 @@ try {
   await writeFile(path.join(dist, 'sitemap.xml'), sitemapXml, 'utf8');
 
   console.log(`SEO statique généré : ${pageCount} pages HTML, ${productCount} fiches produit, ${sitemapEntries.size} URL dans le sitemap.`);
+  console.log(`Flux Google Shopping généré : ${feedItems.length} références dans public/feeds/google-shopping.xml.`);
 } finally {
   await vite.close();
 }

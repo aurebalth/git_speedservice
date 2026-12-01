@@ -50,7 +50,7 @@ export function priceOrderItems(input) {
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   let shippingFee = 0;
   if (subtotal < 50) {
-    shippingFee = itemCount <= 2 ? 1.90 : itemCount <= 5 ? 3.90 : itemCount <= 8 ? 5.90 : 7.90;
+    shippingFee = itemCount <= 2 ? 1.90 : itemCount <= 5 ? 3.90 : itemCount <= 7 ? 5.90 : 7.90;
   }
   return { items, subtotal, itemCount, shippingFee, total: Number((subtotal + shippingFee).toFixed(2)) };
 }

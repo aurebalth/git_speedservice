@@ -42,8 +42,8 @@ type SubcategoryGroup = {
 
 const NAV_UNIVERSES: NavUniverse[] = [
   { id: 'baby', title: 'Bébé & Enfant', path: '/produit/couches/bebe', catalog: BABY_CATALOG as NavProduct[] },
-  { id: 'adult', title: 'Incontinence & protections adultes', path: '/produit/incontinence-adultes', catalog: ADULT_CATALOG as NavProduct[] },
   { id: 'female', title: 'Hygiène féminine', path: '/produit/hygiene-feminine', catalog: FEMALE_CATALOG as NavProduct[] },
+  { id: 'adult', title: 'Incontinence & protections adultes', path: '/produit/incontinence-adultes', catalog: ADULT_CATALOG as NavProduct[] },
   { id: 'pet', title: 'Animaux & entretien', path: '/produit/petcare', catalog: PET_CATALOG as NavProduct[] },
 ];
 
@@ -183,7 +183,7 @@ export const Navbar: React.FC = () => {
 
                     <div className="grid grid-cols-[230px_minmax(0,1fr)] gap-5">
                       <div className="min-w-0">
-                        <h3 className="mb-3 text-[10px] font-black uppercase tracking-wider text-slate-400">1. Choisissez une marque</h3>
+                        <h3 className="mb-3 text-[10px] font-black uppercase tracking-wider text-slate-400">Marques disponibles</h3>
                         <div className="max-h-[52vh] space-y-1 overflow-y-auto pr-1">
                           {brands.map((brand) => {
                             const selected = selectedBrand === brand;
@@ -210,14 +210,14 @@ export const Navbar: React.FC = () => {
                         {!selectedBrand ? (
                           <div className="flex h-full min-h-[205px] flex-col items-center justify-center text-center">
                             <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-white text-sky-600 shadow-sm"><ArrowRight size={21} /></div>
-                            <h3 className="text-sm font-black text-slate-800">2. Puis choisissez une sous-catégorie</h3>
+                            <h3 className="text-sm font-black text-slate-800">Choisissez une marque pour voir ses gammes</h3>
                             <p className="mt-1 max-w-xs text-xs leading-relaxed text-slate-500">Sélectionnez une marque dans la colonne de gauche pour afficher uniquement ses gammes et sous-catégories.</p>
                           </div>
                         ) : (
                           <>
                             <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
                               <div>
-                                <p className="text-[10px] font-black uppercase tracking-wider text-sky-700">2. Sous-catégories</p>
+                                <p className="text-[10px] font-black uppercase tracking-wider text-sky-700">Gammes et produits</p>
                                 <h3 className="mt-1 text-base font-black text-slate-900">{selectedBrand}</h3>
                                 <p className="mt-0.5 text-[10px] text-slate-500">{selectedProductCount} gamme{selectedProductCount > 1 ? 's' : ''} disponible{selectedProductCount > 1 ? 's' : ''}</p>
                               </div>
@@ -302,7 +302,7 @@ export const Navbar: React.FC = () => {
                       </Link>
 
                       <div>
-                        <p className="mb-2 text-[10px] font-black uppercase tracking-wider text-slate-400">1. Choisissez une marque</p>
+                        <p className="mb-2 text-[10px] font-black uppercase tracking-wider text-slate-400">Marques disponibles</p>
                         <div className="grid grid-cols-2 gap-2">
                           {brands.map((brand) => {
                             const selected = selectedBrand === brand;
@@ -326,7 +326,7 @@ export const Navbar: React.FC = () => {
                         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                           <div className="mb-3 flex items-center justify-between gap-3">
                             <div>
-                              <p className="text-[10px] font-black uppercase tracking-wider text-sky-700">2. Sous-catégories</p>
+                              <p className="text-[10px] font-black uppercase tracking-wider text-sky-700">Gammes et produits</p>
                               <h3 className="mt-1 text-base font-black text-slate-900">{selectedBrand}</h3>
                             </div>
                             <Link to={getBrandPageUrl(universe, selectedBrand)} onClick={closeMobileMenu} className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-slate-900 px-3 py-2 text-[10px] font-bold text-white">

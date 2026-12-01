@@ -1,5 +1,6 @@
 import { listJson, readJson, saveJson } from '../lib/storage.mjs';
 import { sumupRequest, mapCheckoutStatus, checkoutPaymentDetails } from '../lib/sumup.mjs';
+import { sendPaidOrderConfirmation } from '../lib/email.mjs';
 
 async function legacyHandler(event) {
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: '' };
@@ -26,6 +27,10 @@ async function legacyHandler(event) {
     order.updatedAt = new Date().toISOString();
     order.lastSyncedAt = order.updatedAt;
     await saveJson(`orders/${order.reference}`, order);
+    if (order.status === 'PAID' && !order.orderConfirmationEmailSentAt) {
+      const emailResult = await sendPaidOrderConfirmation(order);
+      if (emailResult.sent || emailResult.reason) await saveJson(`orders/${order.reference}`, order);
+    }
     if (order.status === 'PAID' && order.cartId) {
       const cart = await readJson(`carts/${order.cartId}`).catch(() => null);
       if (cart) { cart.status = 'converted'; cart.updatedAt = order.updatedAt; await saveJson(`carts/${order.cartId}`, cart); }

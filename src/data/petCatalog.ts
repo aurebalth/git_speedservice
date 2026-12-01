@@ -25,7 +25,6 @@ export interface PetProduct {
 export const PET_CATALOG: PetProduct[] = [
   {
     id: "rispet-traverse",
-    brand: "RISPET",
     name: "Tapis Hygiéniques Absorbants RISPET",
     category: "petcare",
     subCategory: "Traverse & Tapis Animaux",
@@ -34,7 +33,7 @@ export const PET_CATALOG: PetProduct[] = [
     features: [
       "Technologie de contrôle des odeurs",
       "Haute capacité d'absorption",
-      "Base imperméable anti-fuites"
+      "Base imperméable anti-fuites",
     ],
     variants: [
       {
@@ -44,31 +43,33 @@ export const PET_CATALOG: PetProduct[] = [
         price: 4.25,
         inStock: true,
         image: "/image/83892.png",
-        detailedDescription: "Tapis d'apprentissage RISPET 60x80 cm pour chiots et animaux d'intérieur. Équipés de bandes adhésives aux 4 coins et d'un fond étanche pour protéger les sols."
+        detailedDescription: "Tapis d'apprentissage RISPET 60x80 cm pour chiots et animaux d'intérieur. Équipés de bandes adhésives aux 4 coins et d'un fond étanche pour protéger les sols.",
+        brand: "RISPET",
       },
       {
         sku: "83893",
         slug: "rispet-tapis-hygieniques-90x60-14",
         label: "Tapis hygiéniques 90x60 cm - 14 unités",
-        price: 5.40,
+        price: 5.4,
         inStock: true,
         image: "/image/83893.png",
-        detailedDescription: "Alèses absorbantes pour animaux RISPET 90x60 cm. Leur structure en relief draine rapidement les urines et neutralise les mauvaises odeurs."
+        detailedDescription: "Alèses absorbantes pour animaux RISPET 90x60 cm. Leur structure en relief draine rapidement les urines et neutralise les mauvaises odeurs.",
+        brand: "RISPET",
       },
       {
         sku: "83894",
         slug: "rispet-tapis-green-fresh-90x60-14",
         label: "Tapis Green Fresh 90x60 cm - 14 unités (Nouveauté)",
-        price: 5.40,
+        price: 5.4,
         inStock: true,
         image: "/image/83894.png",
-        detailedDescription: "Tapis hygiéniques RISPET Green Fresh 90x60 cm infusés d'un parfum d'herbe fraîche incitant naturellement l'animal à y faire ses besoins."
-      }
-    ]
+        detailedDescription: "Tapis hygiéniques RISPET Green Fresh 90x60 cm infusés d'un parfum d'herbe fraîche incitant naturellement l'animal à y faire ses besoins.",
+        brand: "RISPET",
+      },
+    ],
   },
   {
     id: "rispet-salviettine",
-    brand: "RISPET",
     name: "Lingettes Hygiéniques RISPET pour Animaux",
     category: "petcare",
     subCategory: "Salviettine Animaux",
@@ -77,41 +78,43 @@ export const PET_CATALOG: PetProduct[] = [
     features: [
       "Formules enrichies (Noix de coco, Avocat, Camomille)",
       "Testé dermatologiquement pour animaux",
-      "Nettoyage et parfum délicat"
+      "Nettoyage et parfum délicat",
     ],
     variants: [
       {
-        sku: "07830",
+        sku: "7830",
         slug: "rispet-lingettes-noix-de-coco-keratine-54",
         label: "Lingettes Noix de coco et Kératine - 54 unités",
-        price: 2.20,
+        price: 2.2,
         inStock: true,
         image: "/image/07830.png",
-        detailedDescription: "Lingettes humides RISPET Noix de coco & Kératine (20x22 cm) pour nettoyer les pattes et faire briller le pelage des chiens et chats au retour de promenade."
+        detailedDescription: "Lingettes humides RISPET Noix de coco & Kératine (20x22 cm) pour nettoyer les pattes et faire briller le pelage des chiens et chats au retour de promenade.",
+        brand: "RISPET",
       },
       {
-        sku: "07831",
+        sku: "7831",
         slug: "rispet-lingettes-avocat-soie-54",
         label: "Lingettes Avocat et Soie - 54 unités",
-        price: 2.20,
+        price: 2.2,
         inStock: true,
         image: "/image/07831.png",
-        detailedDescription: "Lingettes nettoyantes RISPET Avocat & Proteines de Soie. Hydratent la peau et apportent une douceur soyeuse aux pelages délicats."
+        detailedDescription: "Lingettes nettoyantes RISPET Avocat & Proteines de Soie. Hydratent la peau et apportent une douceur soyeuse aux pelages délicats.",
+        brand: "RISPET",
       },
       {
-        sku: "07856",
+        sku: "7856",
         slug: "rispet-disques-yeux-oreilles-12",
         label: "Lingettes Yeux et Oreilles (Disques) - 12 unités (Nouveauté)",
         price: 0.79,
         inStock: true,
         image: "/image/07856.png",
-        detailedDescription: "Disques nettoyants spécifiques RISPET Yeux & Oreilles imprégnés d'extrait de Camomille pour éliminer les impuretés sans piquer."
-      }
-    ]
+        detailedDescription: "Disques nettoyants spécifiques RISPET Yeux & Oreilles imprégnés d'extrait de Camomille pour éliminer les impuretés sans piquer.",
+        brand: "RISPET",
+      },
+    ],
   },
   {
     id: "rispet-shampoo",
-    brand: "RISPET",
     name: "Shampooing & Baume RISPET",
     category: "petcare",
     subCategory: "Shampooing & Gants Animaux",
@@ -120,7 +123,7 @@ export const PET_CATALOG: PetProduct[] = [
     features: [
       "Formule sans allergènes et pH équilibré",
       "Action adoucissante et démêlante",
-      "Parfums longue durée"
+      "Parfums longue durée",
     ],
     variants: [
       {
@@ -130,7 +133,8 @@ export const PET_CATALOG: PetProduct[] = [
         price: 2.27,
         inStock: true,
         image: "/image/2183.png",
-        detailedDescription: "Shampooing RISPET Noix de coco et Kératine 370 ml formulé pour nourrir, gainer et faciliter le démêlage des chiens à poils longs."
+        detailedDescription: "Shampooing RISPET Noix de coco et Kératine 370 ml formulé pour nourrir, gainer et faciliter le démêlage des chiens à poils longs.",
+        brand: "RISPET",
       },
       {
         sku: "2184",
@@ -139,7 +143,8 @@ export const PET_CATALOG: PetProduct[] = [
         price: 2.27,
         inStock: true,
         image: "/image/2184.png",
-        detailedDescription: "Shampooing RISPET Avocat & Soie 370 ml adapté aux pelages ras et courts pour éliminer l'excès de sébum et raviver la brillance du poil."
+        detailedDescription: "Shampooing RISPET Avocat & Soie 370 ml adapté aux pelages ras et courts pour éliminer l'excès de sébum et raviver la brillance du poil.",
+        brand: "RISPET",
       },
       {
         sku: "2185",
@@ -148,13 +153,13 @@ export const PET_CATALOG: PetProduct[] = [
         price: 2.27,
         inStock: true,
         image: "/image/2185.png",
-        detailedDescription: "Gants pré-imprégnés de toilette sans eau RISPET (paquet de 8). Permettent d'effectuer un shampooing rapide à sec sur les animaux qui redoutent l'eau."
-      }
-    ]
+        detailedDescription: "Gants pré-imprégnés de toilette sans eau RISPET (paquet de 8). Permettent d'effectuer un shampooing rapide à sec sur les animaux qui redoutent l'eau.",
+        brand: "RISPET",
+      },
+    ],
   },
   {
     id: "rispet-homecare",
-    brand: "RISPET",
     name: "Entretien Maison & Poils RISPET HomeCare",
     category: "petcare",
     subCategory: "Entretien Maison & Poils",
@@ -163,7 +168,7 @@ export const PET_CATALOG: PetProduct[] = [
     features: [
       "Capture efficace des poils d'animaux et poussières",
       "Idéal pour sols lisses et parquets",
-      "Recharges économiques et accessoires maniables"
+      "Recharges économiques et accessoires maniables",
     ],
     variants: [
       {
@@ -173,7 +178,8 @@ export const PET_CATALOG: PetProduct[] = [
         price: 2.99,
         inStock: true,
         image: "/image/2195.png",
-        detailedDescription: "Lingettes dépoussiérantes 3D RISPET (10 unités). Attirent et piègent par électrostatique les poils de chiens et chats sur le parquet et le carrelage."
+        detailedDescription: "Lingettes dépoussiérantes 3D RISPET (10 unités). Attirent et piègent par électrostatique les poils de chiens et chats sur le parquet et le carrelage.",
+        brand: "RISPET",
       },
       {
         sku: "2196",
@@ -182,7 +188,8 @@ export const PET_CATALOG: PetProduct[] = [
         price: 4.99,
         inStock: true,
         image: "/image/2196.png",
-        detailedDescription: "Format économique de 20 lingettes microfibres 3D RISPET pour un nettoyage régulier et sans effort des poils d'animaux au sol."
+        detailedDescription: "Format économique de 20 lingettes microfibres 3D RISPET pour un nettoyage régulier et sans effort des poils d'animaux au sol.",
+        brand: "RISPET",
       },
       {
         sku: "2197",
@@ -191,7 +198,8 @@ export const PET_CATALOG: PetProduct[] = [
         price: 1.65,
         inStock: true,
         image: "/image/2197.png",
-        detailedDescription: "Kit starter Plumeau RISPET comprenant 1 manche ergonomique et 3 recharges en microfibres pour dépoussiérer les meubles et recoins accumulant les poils."
+        detailedDescription: "Kit starter Plumeau RISPET comprenant 1 manche ergonomique et 3 recharges en microfibres pour dépoussiérer les meubles et recoins accumulant les poils.",
+        brand: "RISPET",
       },
       {
         sku: "2198",
@@ -200,8 +208,9 @@ export const PET_CATALOG: PetProduct[] = [
         price: 1.65,
         inStock: true,
         image: "/image/2198.png",
-        detailedDescription: "Recharges de plumeaux dépoussiérants RISPET (5 unités) pour conserver des surfaces exemptes de poils d'animaux domestiques."
-      }
-    ]
-  }
+        detailedDescription: "Recharges de plumeaux dépoussiérants RISPET (5 unités) pour conserver des surfaces exemptes de poils d'animaux domestiques.",
+        brand: "RISPET",
+      },
+    ],
+  },
 ];

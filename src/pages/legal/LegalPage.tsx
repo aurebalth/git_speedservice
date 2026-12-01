@@ -11,278 +11,81 @@ interface LegalPageProps {
 export const LegalPage: React.FC<LegalPageProps> = ({ activeTab = 'mentions' }) => {
   const [searchParams, setSearchParams] = useSearchParams();
   const currentTab = searchParams.get('tab') || activeTab;
-  const legalSeo = {
-    mentions: {
-      title: 'Mentions légales | Speed Services',
-      description: 'Consultez les informations légales relatives à Speed Services Distribution, à l’éditeur du site et aux moyens de contact.',
-      canonical: 'https://speedservices.store/mentions-legales',
-    },
-    confidentialite: {
-      title: 'Politique de confidentialité | Speed Services',
-      description: 'Informations sur les données personnelles, leur utilisation, leur protection et les droits des utilisateurs de Speed Services.',
-      canonical: 'https://speedservices.store/politique-de-confidentialite',
-    },
-    cgv: {
-      title: 'Conditions générales de vente | Speed Services',
-      description: 'Consultez les conditions générales applicables aux commandes, aux paiements, à la livraison et aux ventes Speed Services.',
-      canonical: 'https://speedservices.store/conditions-generales-de-vente',
-    },
-    remboursement: {
-      title: 'Retours et remboursements | Speed Services',
-      description: 'Consultez la politique de retours, de réclamations, de remboursements et d’avoirs de Speed Services.',
-      canonical: 'https://speedservices.store/politique-de-remboursement',
-    },
-  }[currentTab as 'mentions' | 'confidentialite' | 'cgv' | 'remboursement'] || {
-    title: 'Informations légales | Speed Services',
-    description: 'Informations légales et réglementaires de Speed Services.',
-    canonical: 'https://speedservices.store/mentions-legales',
-  };
-
   const setTab = (tabName: string) => {
     setSearchParams({ tab: tabName });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  return (
-    <>
-      <Helmet>
-        <title>{legalSeo.title}</title>
-        <meta name="description" content={legalSeo.description} />
-        <meta name="robots" content="index,follow" />
-        <link rel="canonical" href={legalSeo.canonical} />
-        <meta property="og:site_name" content={SITE_CONFIG.name} />
-        <meta property="og:title" content={legalSeo.title} />
-        <meta property="og:description" content={legalSeo.description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={legalSeo.canonical} />
-      </Helmet>
+  return <>
+    <Helmet>
+      <title>Mentions légales, CGV et retours | {SITE_CONFIG.name}</title>
+      <meta name="description" content="Informations légales, confidentialité, conditions générales de vente et politique de retour de Speed Services Distribution." />
+    </Helmet>
 
-      {/* En-tête de la page */}
-      <section className="bg-slate-900 text-white py-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="inline-flex items-center gap-2 text-sky-400 text-xs font-semibold mb-4 hover:underline">
-            <ArrowLeft size={14} /> Retour à l'accueil
-          </Link>
-          <h1 className="text-3xl md:text-4xl font-black tracking-tight">Informations Légales & Conformité B2B</h1>
-          <p className="text-slate-400 mt-2 text-sm md:text-base">
-            Transparence, réglementations et cadre contractuel de nos services de distribution en gros.
-          </p>
+    <section className="bg-slate-900 py-14 text-white">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-sky-400 hover:underline"><ArrowLeft size={14} /> Retour à l'accueil</Link>
+        <h1 className="text-3xl font-black tracking-tight md:text-4xl">Informations légales et commerciales</h1>
+        <p className="mt-2 text-sm text-slate-300 md:text-base">Informations applicables aux particuliers et aux professionnels.</p>
+        <nav aria-label="Rubriques légales" className="mt-8 flex flex-wrap gap-2 border-b border-slate-700 pb-4">
+          {[
+            { id: 'mentions', label: 'Mentions légales', Icon: Building2 },
+            { id: 'confidentialite', label: 'Confidentialité', Icon: Shield },
+            { id: 'cgv', label: 'Conditions de vente', Icon: FileText },
+            { id: 'remboursement', label: 'Retours et remboursements', Icon: RefreshCw },
+          ].map(({ id, label, Icon }) => <button key={id} type="button" onClick={() => setTab(id)} className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold transition ${currentTab === id ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-200 hover:bg-slate-700'}`}><Icon size={14} />{label}</button>)}
+        </nav>
+      </div>
+    </section>
 
-          {/* Onglets de navigation interne */}
-          <div className="flex flex-wrap gap-3 mt-8 border-b border-slate-800 pb-4">
-            <button
-              onClick={() => setTab('mentions')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-                currentTab === 'mentions'
-                  ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              <Building2 size={15} /> Legal Notice
-            </button>
-            <button
-              onClick={() => setTab('confidentialite')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-                currentTab === 'confidentialite'
-                  ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              <Shield size={15} /> Privacy Policy
-            </button>
-            <button
-              onClick={() => setTab('cgv')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-                currentTab === 'cgv'
-                  ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              <FileText size={15} /> Terms & Conditions (CGV)
-            </button>
-            <button
-              onClick={() => setTab('remboursement')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-                currentTab === 'remboursement'
-                  ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`}
-            >
-              <RefreshCw size={15} /> Politique de Remboursement
-            </button>
+    <section className="min-h-[500px] bg-slate-50 py-12">
+      <div className="mx-auto max-w-5xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9 md:p-12">
+        {currentTab === 'mentions' && <div className="space-y-7 text-sm leading-relaxed text-slate-700 md:text-base">
+          <div><span className="mb-1 block text-xs font-bold uppercase tracking-widest text-sky-600">Identification du vendeur</span><h2 className="text-2xl font-black text-slate-900">Mentions légales</h2></div>
+          <div className="grid gap-6 rounded-2xl border border-slate-100 bg-slate-50 p-5 md:grid-cols-2 md:p-6">
+            <div className="space-y-1"><h3 className="mb-2 font-bold text-slate-900">Société</h3><p><strong>Raison sociale :</strong> Brands Collection B.V.</p><p><strong>Forme juridique :</strong> Besloten Vennootschap (B.V.)</p><p><strong>Nom commercial :</strong> Speed Services Distribution</p><p><strong>Siège social :</strong> Herengracht 450, 1017 CA Amsterdam, Pays-Bas</p><p><strong>Capital social déclaré :</strong> 50 000,00 €</p></div>
+            <div className="space-y-1"><h3 className="mb-2 font-bold text-slate-900">Immatriculation et TVA</h3><p><strong>Numéro SIREN / KVK :</strong> 894 321 076</p><p><strong>TVA intracommunautaire :</strong> FR 42 894321076</p><p><strong>Capital social :</strong> 50 000,00 €</p></div>
           </div>
-        </div>
-      </section>
+          <div className="space-y-1"><h3 className="font-bold text-slate-900">Contact et publication</h3><p><strong>Directeur de la publication / représentant déclaré :</strong> Aurélien Balthazar</p><p><strong>E-mail :</strong> <a href={`mailto:${SITE_CONFIG.email}`} className="font-semibold text-sky-700 hover:underline">{SITE_CONFIG.email}</a></p><p><strong>Téléphone :</strong> <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="font-semibold text-sky-700 hover:underline">{SITE_CONFIG.phoneDisplay}</a></p></div>
+          <div><h3 className="mb-2 font-bold text-slate-900">Adresse centralisée des retours</h3><p>34, Avenue de Wagram, 75008 Paris, France. Les demandes doivent être transmises via le <Link to="/retractation" className="font-semibold text-sky-700 hover:underline">formulaire de rétractation et de retour</Link> avant l’expédition d’un colis.</p></div>
+        </div>}
 
-      {/* Contenu dynamique des pages */}
-      <section className="py-16 bg-slate-50 min-h-[500px]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 bg-white rounded-3xl border border-slate-200 p-8 md:p-12 shadow-sm">
-          
-          {/* ONGLET 1 : MENTIONS LÉGALES */}
-          {currentTab === 'mentions' && (
-            <div className="space-y-8 text-slate-700 text-sm md:text-base leading-relaxed">
-              <div>
-                <span className="text-xs font-bold text-sky-600 uppercase tracking-widest block mb-1">Conformité Entreprise</span>
-                <h2 className="text-2xl font-black text-slate-900">Legal Notice (Mentions Légales)</h2>
-              </div>
+        {currentTab === 'confidentialite' && <div className="space-y-6 text-sm leading-relaxed text-slate-700 md:text-base">
+          <div><span className="mb-1 block text-xs font-bold uppercase tracking-widest text-sky-600">RGPD</span><h2 className="text-2xl font-black text-slate-900">Politique de confidentialité</h2></div>
+          <p>Brands Collection B.V., exploitant Speed Services Distribution, traite les données nécessaires à la gestion de la boutique en ligne, des ventes aux particuliers et aux professionnels, des paiements, de la livraison, du service après-vente et des demandes de rétractation ou de retour.</p>
+          <div className="space-y-2"><h3 className="font-bold text-slate-900">1. Données traitées</h3><p>Selon l’utilisation du site : nom, adresse e-mail, téléphone, adresse de livraison, pays, informations professionnelles facultatives, contenu de la commande, références de commande, statut de paiement et informations communiquées dans une demande de retour. Les données bancaires sont traitées par le prestataire de paiement SumUp et ne sont pas saisies dans le formulaire de retour.</p></div>
+          <div className="space-y-2"><h3 className="font-bold text-slate-900">2. Finalités</h3><p>Les données sont utilisées pour exécuter les commandes, assurer le paiement, transmettre les informations nécessaires aux fournisseurs et partenaires logistiques chargés de l’expédition directe, gérer les demandes de service après-vente, prévenir la fraude et respecter les obligations légales et comptables.</p></div>
+          <div className="space-y-2"><h3 className="font-bold text-slate-900">3. Destinataires et prestataires</h3><p>Les informations strictement nécessaires peuvent être transmises à SumUp pour le paiement, à Netlify pour l’hébergement et le stockage technique, ainsi qu’aux fournisseurs et transporteurs impliqués dans l’exécution de la commande ou du retour. Elles ne sont pas vendues à des tiers.</p></div>
+          <div className="space-y-2"><h3 className="font-bold text-slate-900">4. Durée de conservation</h3><p>Les données sont conservées pendant la durée nécessaire à la commande, au suivi du service après-vente et aux obligations légales applicables. Les demandes de retour sont conservées dans l’espace d’administration sécurisé pour permettre leur suivi et la justification de leur traitement.</p></div>
+          <div className="space-y-2"><h3 className="font-bold text-slate-900">5. Vos droits</h3><p>Selon la réglementation applicable, vous pouvez demander l’accès, la rectification, l’effacement, la limitation ou la portabilité de vos données, et vous opposer à certains traitements. Contact : <a href={`mailto:${SITE_CONFIG.email}`} className="font-semibold text-sky-700 hover:underline">{SITE_CONFIG.email}</a>.</p></div>
+        </div>}
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-2xl border border-slate-100">
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-2">Informations de la Société</h3>
-                  <p><strong>Raison sociale :</strong> Brands Collection B.V.</p>
-                  <p><strong>Forme juridique :</strong> Private Limited Company (B.V.)</p>
-                  <p><strong>Nom commercial :</strong> Speed Services Distribution (Speed Service)</p>
-                  <p><strong>Siège social :</strong> Herengracht 450, 1017 CA Amsterdam, Pays-Bas</p>
-                </div>
-                <div>
-                  <h3 className="font-bold text-slate-900 mb-2">Immatriculation & Taxes</h3>
-                  <p><strong>Numéro SIREN / KVK :</strong> 894 321 076</p>
-                  <p><strong>TVA Intracommunautaire :</strong> FR 42 894321076</p>
-                  <p><strong>Capital social :</strong> 50 000,00 €</p>
-                </div>
-              </div>
+        {currentTab === 'cgv' && <div className="space-y-6 text-sm leading-relaxed text-slate-700 md:text-base">
+          <div><span className="mb-1 block text-xs font-bold uppercase tracking-widest text-sky-600">Ventes B2C et B2B</span><h2 className="text-2xl font-black text-slate-900">Conditions générales de vente</h2></div>
+          <p>Les présentes conditions régissent les ventes effectuées sur speedservices.store par Brands Collection B.V., sous le nom commercial Speed Services Distribution, auprès des consommateurs et des clients professionnels.</p>
+          <div><h3 className="font-bold text-slate-900">1. Produits et disponibilité</h3><p>Les caractéristiques essentielles, les formats, les quantités, les visuels et les prix sont présentés sur les fiches produits. Les commandes sont soumises à la disponibilité réelle des références auprès des fournisseurs. En cas d’indisponibilité après commande, le client est contacté pour convenir de la solution appropriée.</p></div>
+          <div><h3 className="font-bold text-slate-900">2. Prix et paiement</h3><p>Les prix destinés aux consommateurs sont indiqués en euros TTC. Les frais de livraison applicables sont affichés avant la validation définitive de la commande. Le paiement est réalisé par l’intermédiaire de SumUp. Les commandes professionnelles peuvent nécessiter des informations complémentaires de facturation.</p></div>
+          <div><h3 className="font-bold text-slate-900">3. Livraison</h3><p>Les destinations actuellement desservies sont la France, la Belgique, la Suisse, l’Espagne, l’Italie et les Pays-Bas. Les produits peuvent être expédiés directement par les fournisseurs ou partenaires logistiques. Le délai annoncé est de 5 à 7 jours maximum, sous réserve des contraintes de transport, de douane et de disponibilité.</p><p className="mt-2">Les frais de livraison sont calculés selon le nombre d’articles : 1 à 2 articles : 1,90 € ; 3 à 5 : 3,90 € ; 6 à 7 : 5,90 € ; 8 articles et plus : 7,90 €. La livraison est offerte lorsque le montant des produits atteint au moins 50 €.</p><p className="mt-2">Pour les expéditions vers la Suisse, les éventuelles formalités, taxes ou frais d’importation applicables doivent être vérifiés et clairement communiqués au client avant la commande.</p></div>
+          <div><h3 className="font-bold text-slate-900">4. Droit applicable aux consommateurs</h3><p>Les consommateurs bénéficient des droits impératifs prévus par la législation applicable à leur contrat, notamment des règles de conformité et, pour les ventes à distance au sein de l’Union européenne, du droit de rétractation légal lorsqu’il s’applique. Les règles particulières aux ventes professionnelles demeurent distinctes.</p></div>
+          <div><h3 className="font-bold text-slate-900">5. Réclamations</h3><p>Pour toute question relative à une commande, un paiement ou une livraison, contactez {SITE_CONFIG.email} ou le {SITE_CONFIG.phoneDisplay} en indiquant la référence de commande.</p></div>
+        </div>}
 
-              <div>
-                <h3 className="font-bold text-slate-900 text-lg mb-2">Direction et Publication</h3>
-                <p><strong>Directeur de la publication et Gérant :</strong> Aurélien Balthazar</p>
-                <p><strong>Contact e-mail :</strong> <a href={`mailto:${SITE_CONFIG.email}`} className="text-sky-600 font-semibold hover:underline">{SITE_CONFIG.email}</a></p>
-                <p><strong>Téléphone professionnel :</strong> <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="text-sky-600 font-semibold hover:underline">{SITE_CONFIG.phoneDisplay}</a></p>
-              </div>
-            </div>
-          )}
-
-          {/* ONGLET 2 : POLITIQUE DE CONFIDENTIALITÉ */}
-          {currentTab === 'confidentialite' && (
-            <div className="space-y-8 text-slate-700 text-sm md:text-base leading-relaxed">
-              <div>
-                <span className="text-xs font-bold text-sky-600 uppercase tracking-widest block mb-1">Protection des Données (RGPD)</span>
-                <h2 className="text-2xl font-black text-slate-900">Privacy Policy (Politique de Confidentialité)</h2>
-              </div>
-
-              <p>
-                Chez <strong>Speed Services Distribution</strong> (Brands Collection B.V.), nous accordons une importance majeure à la confidentialité et à la sécurité des informations professionnelles transmises par nos partenaires B2B, revendeurs et établissements clients.
-              </p>
-
-              <div className="space-y-4">
-                <h3 className="font-bold text-slate-900 text-lg">1. Données collectées</h3>
-                <p>Nous collectons uniquement les informations strictement nécessaires à la gestion de nos relations commerciales de gros : nom de la structure, nom du responsable ou acheteur, adresses de facturation et de livraison, e-mail ({SITE_CONFIG.email}), numéro de téléphone ({SITE_CONFIG.phoneDisplay}).</p>
-
-                <h3 className="font-bold text-slate-900 text-lg">2. Finalité des traitements</h3>
-                <p>Ces données sont utilisées pour le traitement des commandes en gros, le suivi logistique, la facturation, ainsi que la communication directe via nos canaux professionnels (téléphone, WhatsApp, e-mail).</p>
-
-                <h3 className="font-bold text-slate-900 text-lg">3. Sécurité et Vos Droits</h3>
-                <p>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données professionnelles. Pour toute demande, contactez directement notre direction à <a href={`mailto:${SITE_CONFIG.email}`} className="text-sky-600 font-semibold hover:underline">{SITE_CONFIG.email}</a>.</p>
-              </div>
-            </div>
-          )}
-
-          {/* ONGLET 3 : CONDITIONS GÉNÉRALES DE VENTE */}
-          {currentTab === 'cgv' && (
-            <div className="space-y-8 text-slate-700 text-sm md:text-base leading-relaxed">
-              <div>
-                <span className="text-xs font-bold text-sky-600 uppercase tracking-widest block mb-1">Cadre Contractuel B2B</span>
-                <h2 className="text-2xl font-black text-slate-900">Terms & Conditions (Conditions Générales de Vente)</h2>
-              </div>
-
-              <p>
-                Les présentes conditions générales régissent l'ensemble des ventes de produits d'hygiène et de grande consommation proposés au catalogue réalisées par la société <strong>Brands Collection B.V.</strong> sous le nom commercial <strong>Speed Services Distribution</strong>.
-              </p>
-
-              <div className="space-y-6">
-                <div>
-                  <h3 className="font-bold text-slate-900 text-base mb-1">Article 1 : Champ d'application professionnel</h3>
-                  <p className="text-xs md:text-sm text-slate-600">Nos offres et catalogues s'adressent exclusivement aux professionnels (revendeurs, e-commerçants, structures de santé et distributeurs).</p>
-                </div>
-
-                <div>
-                  <h3 className="font-bold text-slate-900 text-base mb-1">Article 2 : Commandes et Validation</h3>
-                  <p className="text-xs md:text-sm text-slate-600">Les commandes s'effectuent directement en ligne sur notre site internet. Toute commande validée sur nos supports implique l'adhésion entière et sans réserve aux présentes CGV. Pour toute assistance, vous pouvez joindre notre service client par téléphone au <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="text-sky-600 font-semibold">{SITE_CONFIG.phoneDisplay}</a> ou via WhatsApp.</p>
-                </div>
-
-                <div>
-                  <h3 className="font-bold text-slate-900 text-base mb-1">Article 3 : Réserve de propriété</h3>
-                  <p className="text-xs md:text-sm text-slate-600">Brands Collection B.V. conserve la propriété pleine et entière des marchandises vendues jusqu'au complet encaissement du prix facturé en principal et accessoires.</p>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* ONGLET 4 : POLITIQUE DE REMBOURSEMENT & RETOURS */}
-          {currentTab === 'remboursement' && (
-            <div className="space-y-8 text-slate-700 text-sm md:text-base leading-relaxed">
-              <div>
-                <span className="text-xs font-bold text-sky-600 uppercase tracking-widest block mb-1">Garantie & Service Client B2B</span>
-                <h2 className="text-2xl font-black text-slate-900">Politique de Remboursement & Avoirs Commerciales</h2>
-              </div>
-
-              <p className="text-slate-600">
-                Chez <strong>Speed Services Distribution</strong> (Brands Collection B.V.), la satisfaction de nos partenaires grossistes, revendeurs et établissements professionnels est au cœur de nos engagements. En tant que distributeur B2B d'équipements et d'hygiène, voici les règles applicables en matière d'avoirs, de retours et de réclamations.
-              </p>
-
-              {/* Résumé synthétique sous forme de cartes */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
-                <div className="bg-sky-50 border border-sky-100 p-4 rounded-2xl flex flex-col items-center text-center">
-                  <Truck className="text-sky-600 mb-2" size={24} />
-                  <span className="font-bold text-xs text-slate-900 uppercase">Contrôle à la Réception</span>
-                  <span className="text-[11px] text-slate-500 mt-1">Vérification immédiate des palettes/colis avec le transporteur.</span>
-                </div>
-                <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-2xl flex flex-col items-center text-center">
-                  <CheckCircle className="text-emerald-600 mb-2" size={24} />
-                  <span className="font-bold text-xs text-slate-900 uppercase">Délai de Réclamation</span>
-                  <span className="text-[11px] text-slate-500 mt-1"> Signalement sous 48h ouvrées maximum après livraison.</span>
-                </div>
-                <div className="bg-purple-50 border border-purple-100 p-4 rounded-2xl flex flex-col items-center text-center">
-                  <RefreshCw className="text-purple-600 mb-2" size={24} />
-                  <span className="font-bold text-xs text-slate-900 uppercase">Avoir ou Remplacement</span>
-                  <span className="text-[11px] text-slate-500 mt-1">Traitement prioritaire sous 5 à 7 jours ouvrés.</span>
-                </div>
-              </div>
-
-              <div className="space-y-6">
-                <div>
-                  <h3 className="font-bold text-slate-900 text-base mb-1">1. Avaries de Transport & Marchandises Endommagées</h3>
-                  <p className="text-xs md:text-sm text-slate-600">
-                    Lors de la livraison de vos palettes ou cartons, l'acheteur est tenu de vérifier l'état des colis. En cas d’avarie constatée (carton écrasé, produit percé, carton manquant), des réserves précises et motivées doivent être mentionnées obligatoirement sur le récépissé du transporteur. Toute avarie doit nous être notifiée sous <strong>48h ouvrées</strong> avec photos justificatives.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="font-bold text-slate-900 text-base mb-1">2. Erreur de Préparation de Commande</h3>
-                  <p className="text-xs md:text-sm text-slate-600">
-                    Si une référence reçue ne correspond pas à votre facture (erreur de SKU, carton non conforme), **Brands Collection B.V.** prendra à sa charge l'enlèvement du produit erroné et l'expédition immédiate de la bonne référence, ou émettra un avoir créditeur à valoir sur vos prochaines commandes.
-                  </p>
-                </div>
-
-                <div>
-                  <h3 className="font-bold text-slate-900 text-base mb-1">3. Conditions d'Acceptation des Retours</h3>
-                  <ul className="list-disc pl-5 text-xs md:text-sm text-slate-600 space-y-1 mt-1">
-                    <li>Les paquets et cartons de produits d'hygiène doivent être <strong>scellés, d'origine et intacts</strong> pour des raisons dermatologiques et de conformité sanitaire.</li>
-                    <li>Aucun retour de lot entamé ou ouvert ne sera accepté.</li>
-                    <li>Tout retour spontané non validé préalable par notre service support sera refusé par nos entrepôts.</li>
-                  </ul>
-                </div>
-
-                <div>
-                  <h3 className="font-bold text-slate-900 text-base mb-1">4. Procédure de Demande d'Avoir ou de Remboursement</h3>
-                  <p className="text-xs md:text-sm text-slate-600">
-                    Pour effectuer une réclamation professionnelle, contactez simplement notre service client avec votre numéro de commande/facture :
-                  </p>
-                  <div className="mt-3 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs text-slate-700 flex flex-col sm:flex-row gap-4 justify-between items-center">
-                    <div>
-                      <p><strong>E-mail Support :</strong> <a href={`mailto:${SITE_CONFIG.email}`} className="text-sky-600 font-bold">{SITE_CONFIG.email}</a></p>
-                      <p><strong>Ligne Directe B2B :</strong> <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="text-sky-600 font-bold">{SITE_CONFIG.phoneDisplay}</a></p>
-                    </div>
-                    <span className="bg-sky-600 text-white font-bold px-4 py-2 rounded-lg text-xs flex items-center gap-1.5 shrink-0">
-                      <HelpCircle size={14} /> Réponse sous 24h
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-        </div>
-      </section>
-    </>
-  );
+        {currentTab === 'remboursement' && <div className="space-y-7 text-sm leading-relaxed text-slate-700 md:text-base">
+          <div><span className="mb-1 block text-xs font-bold uppercase tracking-widest text-sky-600">Service après-vente</span><h2 className="text-2xl font-black text-slate-900">Rétractation, retours et remboursements</h2></div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="flex flex-col items-center rounded-2xl border border-sky-100 bg-sky-50 p-4 text-center"><Truck className="mb-2 text-sky-600" size={23}/><strong className="text-xs uppercase text-slate-900">Livraison</strong><span className="mt-1 text-xs text-slate-600">Délai annoncé de 5 à 7 jours maximum.</span></div>
+            <div className="flex flex-col items-center rounded-2xl border border-emerald-100 bg-emerald-50 p-4 text-center"><CheckCircle className="mb-2 text-emerald-600" size={23}/><strong className="text-xs uppercase text-slate-900">Rétractation UE</strong><span className="mt-1 text-xs text-slate-600">En principe 14 jours après réception pour les consommateurs.</span></div>
+            <div className="flex flex-col items-center rounded-2xl border border-violet-100 bg-violet-50 p-4 text-center"><RefreshCw className="mb-2 text-violet-600" size={23}/><strong className="text-xs uppercase text-slate-900">Retours centralisés</strong><span className="mt-1 text-xs text-slate-600">Adresse de retour en France.</span></div>
+          </div>
+          <div><h3 className="font-bold text-slate-900">1. Droit de rétractation des consommateurs dans l’Union européenne</h3><p>Pour une vente à distance à un consommateur située dans l’Union européenne, le délai légal de rétractation est en principe de 14 jours calendaires à compter du jour où le consommateur, ou un tiers désigné par lui, prend physiquement possession du bien. Le consommateur n’a pas à motiver sa décision. Les clients professionnels ne bénéficient pas de ce droit légal de rétractation.</p><p className="mt-2">Pour exercer ce droit, utilisez le lien « Annuler un achat / Rétractation » disponible sur le site et complétez le formulaire avec la référence de commande et l’adresse e-mail utilisée pour l’achat. Pour les commandes de consommateurs livrées aux Pays-Bas, après la saisie des informations de commande, le client confirme sa volonté d’annuler via un lien sécurisé envoyé par e-mail ; la confirmation permet d’enregistrer la date de départ du délai de retour. Pour les autres pays de l’Union européenne, la notification de rétractation est enregistrée à la réception du formulaire.</p><p className="mt-2">Le <a href="/formulaire-type-retractation.txt" download className="font-semibold text-sky-700 hover:underline">formulaire type de rétractation est disponible au téléchargement</a>. Le formulaire en ligne reste également accessible à tout moment.</p></div>
+          <div><h3 className="font-bold text-slate-900">2. Frais de retour et remboursement</h3><p>En cas de rétractation pour simple changement d’avis, les frais directs de retour sont à la charge du client, à condition que cette information soit fournie avant la commande. En cas de rétractation totale, les frais de livraison standard initiaux sont remboursés conformément aux règles applicables. Les frais supplémentaires liés à un mode de livraison plus coûteux choisi par le client ne sont pas nécessairement remboursables.</p><p className="mt-2">En cas de produit défectueux, endommagé à la livraison ou incorrect, Speed Services prend en charge les frais de retour et traite la demande conformément aux garanties légales applicables. Les droits légaux du consommateur en matière de conformité ne sont pas limités par la présente politique.</p><p className="mt-2">Les remboursements dus sont effectués selon les délais et modalités légales, en principe via le moyen de paiement initial. Dans les cas prévus par la loi, le remboursement peut être différé jusqu’à la récupération des biens ou la réception d’une preuve d’expédition.</p></div>
+          <div><h3 className="font-bold text-slate-900">3. Produits scellés pour des raisons d’hygiène</h3><p>L’exception au droit de rétractation relative aux biens scellés ne s’applique pas automatiquement à tous les produits d’hygiène ni au seul fait qu’un carton de transport a été ouvert. Elle est examinée uniquement lorsque le produit lui-même est muni d’un scellé de protection sanitaire ou d’hygiène distinct (et non le simple carton d’expédition) et que, après rupture de ce scellé, il ne peut objectivement plus être remis en vente pour des raisons de santé ou d’hygiène. L’analyse se fait au cas par cas selon la nature du produit, le scellé concerné et son état.</p><p className="mt-2">Lorsque l’exception ne s’applique pas, le droit de rétractation demeure. Une manipulation allant au-delà de ce qui est nécessaire pour vérifier la nature et les caractéristiques du produit peut engager la responsabilité du consommateur pour la dépréciation résultant de cette manipulation, dans les conditions prévues par la loi.</p></div>
+          <div><h3 className="font-bold text-slate-900">4. Garantie légale de conformité dans l’Union européenne</h3><p>Pour les ventes aux consommateurs dans l’Union européenne, les produits bénéficient de la garantie légale de conformité d’au moins deux ans à compter de leur réception, sous réserve des dispositions nationales plus favorables. En cas de défaut de conformité, le consommateur peut demander les remèdes prévus par la loi, notamment réparation ou remplacement sans frais et, lorsque les conditions légales sont réunies, une réduction du prix ou un remboursement. La <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/PDF/?uri=OJ%3AL_202501960" target="_blank" rel="noreferrer" className="font-semibold text-sky-700 underline">notice européenne harmonisée sur la garantie légale (PDF officiel)</a> est consultable en ligne.</p></div>
+          <div><h3 className="font-bold text-slate-900">5. Commandes livrées en Suisse</h3><p>Le droit suisse ne prévoit pas de droit légal général de rétractation pour un simple changement d’avis après un achat en ligne. Speed Services n’annonce pas de droit volontaire général de rétractation pour ces commandes. Les demandes relatives à un produit défectueux, endommagé ou incorrect sont examinées selon les droits applicables.</p></div>
+          <div><h3 className="font-bold text-slate-900">6. Adresse de retour et procédure</h3><p>Les retours sont centralisés à l’adresse professionnelle suivante : <strong>34, Avenue de Wagram, 75008 Paris, France</strong>. Les demandes doivent être transmises via le <Link to="/retractation" className="font-semibold text-sky-700 hover:underline">formulaire en ligne</Link>. N’expédiez pas un colis à une autre adresse ni avant d’avoir reçu les consignes pratiques de retour de Speed Services. Cette instruction ne réduit pas le droit de rétractation : la notification du droit peut être faite dans le délai légal via le formulaire.</p></div>
+          <div className="rounded-2xl border border-sky-100 bg-sky-50 p-4 text-sm text-sky-950"><p className="flex items-center gap-2 font-bold"><HelpCircle size={17}/> Faire une demande</p><p className="mt-1">Le formulaire est accessible à tout moment : <Link to="/retractation" className="font-bold underline">Annuler un achat / Rétractation et retours</Link>. Les demandes enregistrées sont visibles par le service administratif.</p><p className="mt-2">Contact : <a href={`mailto:${SITE_CONFIG.email}`} className="font-semibold underline">{SITE_CONFIG.email}</a> · {SITE_CONFIG.phoneDisplay}</p></div>
+        </div>}
+      </div>
+    </section>
+  </>;
 };

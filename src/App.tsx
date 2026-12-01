@@ -7,6 +7,7 @@ import { AboutPage } from './pages/about/AboutPage';
 import { CategoryPage } from './pages/product/CategoryPage';
 import { ProductDetailPage } from './pages/product/ProductDetailPage';
 import { LegalPage } from './pages/legal/LegalPage';
+import { ReturnRequestPage } from './pages/returns/ReturnRequestPage';
 
 // Context Panier & Vues E-Commerce
 import { CartProvider } from './context/CartContext';
@@ -43,6 +44,7 @@ function App() {
               <Route path="/politique-de-confidentialite" element={<LegalPage activeTab="confidentialite" />} />
               <Route path="/conditions-generales-de-vente" element={<LegalPage activeTab="cgv" />} />
               <Route path="/politique-de-remboursement" element={<LegalPage activeTab="remboursement" />} />
+              <Route path="/retractation" element={<ReturnRequestPage />} />
 
               {/* Tunnel de Commande E-Commerce */}
               <Route path="/checkout" element={<CheckoutPage />} />
@@ -53,16 +55,12 @@ function App() {
               {/* Routes Produits & Catégories (Gère à la fois le Hub et le détail de sous-catégorie) */}
               <Route path="/produit/detail/:productSlug" element={<ProductDetailPage />} />
               <Route path="/produit/couches/bebe" element={<CategoryPage />} />
-              <Route path="/produit/couches/bebe/marque/:brandSlug" element={<CategoryPage />} />
               <Route path="/produit/couches/bebe/:categoryId" element={<CategoryPage />} />
               <Route path="/produit/hygiene-feminine" element={<CategoryPage />} />
-              <Route path="/produit/hygiene-feminine/marque/:brandSlug" element={<CategoryPage />} />
               <Route path="/produit/hygiene-feminine/:categoryId" element={<CategoryPage />} />
               <Route path="/produit/incontinence-adultes" element={<CategoryPage />} />
-              <Route path="/produit/incontinence-adultes/marque/:brandSlug" element={<CategoryPage />} />
               <Route path="/produit/incontinence-adultes/:categoryId" element={<CategoryPage />} />
               <Route path="/produit/petcare" element={<CategoryPage />} />
-              <Route path="/produit/petcare/marque/:brandSlug" element={<CategoryPage />} />
               <Route path="/produit/petcare/:categoryId" element={<CategoryPage />} />
             </Routes>
           </main>
